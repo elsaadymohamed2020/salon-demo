@@ -2,54 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ==================== Noir & Champagne tokens ====================
-   Espresso-black canvas with champagne gold is the default (dark) theme;
-   ivory is the alternate (light) theme. Values are RGB triplets. */
+/* ==================== Stone & Ink tokens ====================
+   Quiet-luxury editorial palette: warm stone/greige grounds, white cards, near-black ink
+   and black pill buttons, with a muted bronze for small labels. Light is the default;
+   [data-theme='dark'] is a warm espresso alternate. Values are RGB triplets. */
 @layer base {
   :root {
-    --canvas: 13 11 9;
-    --inset: 18 15 12;
-    --surface: 25 21 17;
-    --raised: 35 29 24;
-    --line: 47 40 33;
-    --line-strong: 76 65 52;
-    --ink: 245 238 226;
-    --muted: 192 181 165;
-    --subtle: 148 136 120;
-    --accent: 207 174 112;
-    --accent-em: 230 205 153;
-    --accent-soft: 39 32 23;
-    --on-em: 20 15 10;
+    --canvas: 239 237 233;
+    --inset: 226 222 215;
+    --surface: 255 255 255;
+    --raised: 229 225 218;
+    --line: 214 208 199;
+    --line-strong: 182 174 162;
+    --ink: 20 19 18;
+    --muted: 82 77 72;
+    --subtle: 108 102 95;
+    --accent: 122 102 80;
+    --accent-soft: 232 227 218;
+    --sel: 20 19 18;
+    --on-sel: 255 255 255;
+    --red: 176 52 44;
+    --wa: 31 138 76;
+    --live: 22 140 70;
+    --grain-opacity: 0.025;
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    --canvas: 21 20 19;
+    --inset: 16 15 14;
+    --surface: 30 28 26;
+    --raised: 40 38 35;
+    --line: 52 49 45;
+    --line-strong: 84 79 72;
+    --ink: 241 237 231;
+    --muted: 190 184 175;
+    --subtle: 150 144 135;
+    --accent: 201 180 152;
+    --accent-soft: 44 40 35;
+    --sel: 241 237 231;
+    --on-sel: 20 19 18;
     --red: 238 130 118;
     --wa: 37 160 90;
     --live: 74 222 128;
-    --gold-a: 176 138 80;
-    --gold-b: 246 228 186;
-    --grain-opacity: 0.06;
+    --grain-opacity: 0.05;
     color-scheme: dark;
-  }
-
-  :root[data-theme='light'] {
-    --canvas: 250 246 239;
-    --inset: 243 237 226;
-    --surface: 255 253 249;
-    --raised: 236 228 214;
-    --line: 226 216 200;
-    --line-strong: 201 187 163;
-    --ink: 28 23 19;
-    --muted: 92 82 72;
-    --subtle: 112 100 88;
-    --accent: 146 108 50;
-    --accent-em: 120 88 38;
-    --accent-soft: 242 233 214;
-    --on-em: 255 251 244;
-    --red: 176 52 44;
-    --wa: 31 138 76;
-    --live: 22 163 74;
-    --gold-a: 132 96 42;
-    --gold-b: 200 160 92;
-    --grain-opacity: 0.035;
-    color-scheme: light;
   }
 
   * { border-color: rgb(var(--line)); }
@@ -70,7 +67,8 @@
   :root[lang='en'] { --display: var(--font-cormorant); }
   :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
   ::selection { background: rgb(var(--accent) / 0.35); color: rgb(var(--ink)); }
-  section[id], header[id] { scroll-margin-top: 72px; }
+  section[id] { scroll-margin-top: 72px; }
+  @media (min-width: 1024px) { section[id] { scroll-margin-top: 120px; } }
 }
 
 @layer components {
@@ -89,33 +87,20 @@
   }
   :root[lang='en'] .eyebrow,
   :root[lang='en'] .caps { text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.7rem; }
+  :root[lang='en'] .wordmark { text-transform: uppercase; letter-spacing: 0.32em; font-family: var(--font-tajawal), sans-serif; font-weight: 300; }
   :root[lang='en'] .em-italic { font-style: italic; }
 
-  /* Champagne gradient text with a slow sheen. */
-  .text-em {
-    background-image: linear-gradient(
-      100deg,
-      rgb(var(--gold-a)) 0%,
-      rgb(var(--gold-b)) 22%,
-      rgb(var(--gold-a)) 45%,
-      rgb(var(--gold-b)) 72%,
-      rgb(var(--gold-a)) 100%
-    );
-    background-size: 220% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: gold-sheen 9s linear infinite;
-  }
+  /* Emphasised heading words: muted bronze (italic serif in English). */
+  .text-em { color: rgb(var(--accent)); }
 
-  /* Primary CTA: brushed-gold pill with a light sweep on hover. */
+  /* Primary CTA: solid ink pill with a soft light sweep on hover. */
   .btn-primary {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    color: #19130c;
-    background: linear-gradient(115deg, #b58f57 0%, #ecd6a4 42%, #cba96c 68%, #a98250 100%);
-    box-shadow: 0 14px 34px -16px rgb(207 174 112 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.4);
+    color: rgb(var(--on-sel));
+    background: rgb(var(--sel));
+    box-shadow: 0 12px 28px -18px rgb(0 0 0 / 0.55);
     transition: box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
   }
   .btn-primary::after {
@@ -123,44 +108,34 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(115deg, transparent 25%, rgb(255 255 255 / 0.65) 50%, transparent 75%);
+    background: linear-gradient(115deg, transparent 25%, rgb(var(--on-sel) / 0.18) 50%, transparent 75%);
     transform: translateX(-130%);
     transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .btn-primary:hover::after { transform: translateX(130%); }
-  .btn-primary:hover { box-shadow: 0 18px 44px -16px rgb(207 174 112 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.5); }
-  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+  .btn-primary:hover { box-shadow: 0 18px 36px -18px rgb(0 0 0 / 0.6); }
+  .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
   .btn-primary:disabled::after { display: none; }
 
   .btn-line {
-    @apply inline-flex items-center justify-center gap-2 rounded-btn border border-line-strong text-ink transition-colors duration-300 hover:border-accent hover:text-accent;
+    @apply inline-flex items-center justify-center gap-2 rounded-btn border border-line-strong text-ink transition-colors duration-300 hover:border-ink hover:bg-ink/[0.03];
   }
 
   .glass {
-    background: rgb(var(--surface) / 0.62);
+    background: rgb(var(--surface) / 0.78);
     -webkit-backdrop-filter: blur(18px) saturate(1.2);
     backdrop-filter: blur(18px) saturate(1.2);
     border: 1px solid rgb(var(--line-strong) / 0.55);
   }
 
-  /* 1px gradient-gold border that follows the element's radius. */
-  .gold-border { position: relative; }
-  .gold-border::before {
+  /* Hairline frame that follows the element's radius. */
+  .hairline-frame { position: relative; }
+  .hairline-frame::before {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(
-      140deg,
-      rgb(var(--gold-b) / 0.55),
-      rgb(var(--gold-a) / 0.12) 35%,
-      rgb(var(--gold-a) / 0.08) 65%,
-      rgb(var(--gold-b) / 0.45)
-    );
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+    border: 1px solid rgb(var(--line));
     pointer-events: none;
   }
 
@@ -174,7 +149,7 @@
     border-radius: inherit;
     opacity: 0;
     transition: opacity 0.4s ease;
-    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.14), transparent 45%);
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.10), transparent 45%);
   }
   .spot:hover::after { opacity: 1; }
 
@@ -186,7 +161,6 @@
   .slim-scroll::-webkit-scrollbar-track { background: transparent; }
 }
 
-@keyframes gold-sheen { to { background-position: 220% center; } }
 
 /* Film grain over everything: subtle texture that makes flat colour feel printed. */
 .grain {
@@ -244,7 +218,7 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .preloader { display: none; }
-  .marquee-track, .text-em, .animate-spin-slow, .animate-float, .animate-scroll-cue { animation: none !important; }
+  .marquee-track, .animate-spin-slow, .animate-float, .animate-scroll-cue { animation: none !important; }
   .rev-fill { animation: none; width: 100%; }
   .btn-primary::after { display: none; }
 }

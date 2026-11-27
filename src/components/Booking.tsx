@@ -95,7 +95,7 @@ export default function Booking() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-10% 0px' }}
           transition={{ duration: 1, ease: EASE }}
-          className="gold-border mx-auto max-w-[1100px] rounded-[30px] bg-surface p-2.5 shadow-float sm:p-3"
+          className="hairline-frame mx-auto max-w-[1100px] rounded-[30px] bg-surface p-2.5 shadow-float sm:p-3"
         >
           <div className="grid gap-2.5 sm:gap-3 lg:grid-cols-[minmax(0,1fr)_360px]">
             {/* ---------- Steps ---------- */}
@@ -360,7 +360,7 @@ export default function Booking() {
                 </AnimatePresence>
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                  <div className="caps text-[0.7rem] text-[#e6cd99]">{t('yourBooking')}</div>
+                  <div className="caps text-[0.7rem] text-white/75">{t('yourBooking')}</div>
                   <div className="mt-1 font-display text-[1.6rem] leading-tight">{b.service ? nm(b.service) : t('notChosen')}</div>
                 </div>
               </div>

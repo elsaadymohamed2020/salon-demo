@@ -27,7 +27,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-full border border-accent/50 font-display text-2xl text-accent">
-                {CONFIG.brandMark}
+                {nm(CONFIG.brandMark)}
               </span>
               <span className="font-display text-[1.6rem] text-ink">{nm(CONFIG.brandShort)}</span>
             </div>

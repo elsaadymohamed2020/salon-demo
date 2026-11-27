@@ -89,7 +89,7 @@ export default function BotDemo() {
                 <BlurFade key={f[1]} delay={0.1 + i * 0.08} className="h-full">
                   <div
                     onPointerMove={spot}
-                    className="spot gold-border h-full rounded-2xl bg-surface/50 p-5 transition-transform duration-500 hover:-translate-y-1"
+                    className="spot hairline-frame h-full rounded-2xl bg-surface/50 p-5 transition-transform duration-500 hover:-translate-y-1"
                   >
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft text-accent">
                       <Icon size={18} strokeWidth={1.5} />
@@ -106,16 +106,16 @@ export default function BotDemo() {
         <BlurFade delay={0.15} className="relative">
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-[90px]"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/25 blur-[100px]"
           />
           <Tilt max={5} className="relative mx-auto w-[330px] max-w-full">
-            <div className="rounded-[44px] bg-gradient-to-b from-[#3a2f24] via-[#14100c] to-[#2a2119] p-[3px] shadow-float">
+            <div className="rounded-[44px] bg-gradient-to-b from-[#3b3936] via-[#121211] to-[#2b2a28] p-[3px] shadow-float">
               <div className="rounded-[41px] bg-[#0B141A] p-2.5">
                 <div className="relative flex h-[560px] flex-col overflow-hidden rounded-[32px]">
                   <span aria-hidden className="absolute left-1/2 top-2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-black" />
                   <div className="flex items-center gap-2.5 bg-[#075E54] px-4 pb-3 pt-9 text-white">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#e6cd99] to-[#b58f57] font-display text-lg text-[#19130c]">
-                      {CONFIG.brandMark}
+                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#f6f3ee] to-[#d9d2c6] font-display text-lg text-[#141312]">
+                      {nm(CONFIG.brandMark)}
                     </div>
                     <div>
                       <b className="block text-[0.92rem]">{nm(CONFIG.salonName)}</b>

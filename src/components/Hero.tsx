@@ -186,7 +186,7 @@ export default function Hero() {
                 </text>
               </svg>
               <span className="absolute inset-0 flex items-center justify-center font-display text-3xl text-em">
-                {CONFIG.brandMark}
+                {nm(CONFIG.brandMark)}
               </span>
             </div>
           </motion.div>

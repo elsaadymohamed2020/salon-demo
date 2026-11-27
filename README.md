@@ -1,4 +1,4 @@
-# كوافير أمل الغالية — Salon Booking Demo
+# صالون لوميير (ديمو) — Salon Booking Demo
 
 صفحة حجز تجريبية لكوافير (عربي RTL أولاً + إنجليزي)، مبنية بـ **Next.js 14 (App Router) + TypeScript + Tailwind CSS**.
 

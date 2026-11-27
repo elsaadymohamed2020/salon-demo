@@ -109,7 +109,7 @@ export default function Visit() {
 /* Stylised, abstract city map with a pulsing pin (no third-party map embed). */
 function MapCard({ city, pinText, waUrl, locTitle }: { city: string; pinText: string; waUrl: string; locTitle: string }) {
   return (
-    <div className="gold-border relative aspect-square overflow-hidden rounded-[30px] bg-inset sm:aspect-[5/4] lg:aspect-square">
+    <div className="hairline-frame relative aspect-square overflow-hidden rounded-[30px] bg-inset sm:aspect-[5/4] lg:aspect-square">
       <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden>
         <defs>
           <pattern id="blocks" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">

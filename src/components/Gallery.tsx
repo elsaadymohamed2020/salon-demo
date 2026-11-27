@@ -124,7 +124,7 @@ export default function Gallery() {
               type="button"
               onClick={close}
               aria-label={t('close')}
-              className="absolute end-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-[#e6cd99] hover:text-[#e6cd99] md:end-8 md:top-8"
+              className="absolute end-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-white hover:bg-white/10 md:end-8 md:top-8"
             >
               <X size={18} />
             </button>
@@ -164,7 +164,7 @@ export default function Gallery() {
                 type="button"
                 onClick={() => go(-1)}
                 aria-label={t('prev')}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-[#e6cd99] hover:text-[#e6cd99]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-white hover:bg-white/10"
               >
                 <ChevronLeft size={18} className="rtl:-scale-x-100" />
               </button>
@@ -178,7 +178,7 @@ export default function Gallery() {
                 type="button"
                 onClick={() => go(1)}
                 aria-label={t('next')}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-[#e6cd99] hover:text-[#e6cd99]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-white hover:bg-white/10"
               >
                 <ChevronRight size={18} className="rtl:-scale-x-100" />
               </button>

@@ -69,7 +69,7 @@ export default function Preloader() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1, ease: EASE, delay: 0.25 }}
               >
-                {CONFIG.brandMark}
+                {nm(CONFIG.brandMark)}
               </motion.span>
             </div>
             <motion.div

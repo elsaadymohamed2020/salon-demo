@@ -152,7 +152,7 @@ export default function Services() {
                     transition={{ duration: 0.45, ease: EASE }}
                     className="absolute inset-x-0 bottom-0 p-7 text-white"
                   >
-                    <div className="caps text-[0.72rem] text-[#e6cd99]">{catName(preview.cat)}</div>
+                    <div className="caps text-[0.72rem] text-white/75">{catName(preview.cat)}</div>
                     <div className="mt-1.5 font-display text-[1.9rem] leading-tight">{nm(preview)}</div>
                     <div className="num mt-3 flex items-center gap-3 text-small text-white/80">
                       <span>{fmtPrice(preview.price)}</span>

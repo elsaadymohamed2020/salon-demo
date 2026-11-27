@@ -72,8 +72,8 @@ export default function Cursor() {
           transition={{ type: 'spring', stiffness: 300, damping: 26 }}
           className={
             label
-              ? 'flex items-center justify-center rounded-full bg-accent text-[0.7rem] font-medium text-on-sel'
-              : 'rounded-full border border-accent/70 bg-accent/[0.06]'
+              ? 'flex items-center justify-center rounded-full bg-sel text-[0.7rem] font-medium text-on-sel'
+              : 'rounded-full border border-ink/40 bg-ink/[0.03]'
           }
         >
           {label && <span className="px-2 text-center leading-tight">{label}</span>}

@@ -53,7 +53,7 @@ export default function Testimonials() {
         <div>
           <SectionHead align="start" eyebrow={t('revEyebrow')} title={t('revTitle')} em={t('revEm')} sub={t('revSub')} />
           <BlurFade delay={0.15}>
-            <div className="gold-border mt-10 rounded-3xl bg-surface/60 p-7">
+            <div className="hairline-frame mt-10 rounded-3xl bg-surface/60 p-7">
               <div className="flex items-end gap-4">
                 <span className="font-display text-[3.8rem] leading-none text-em">{(4.9).toLocaleString(locale)}</span>
                 <div className="pb-2">

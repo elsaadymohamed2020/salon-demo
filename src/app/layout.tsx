@@ -23,27 +23,27 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: 'كوافير أمل الغالية | احجزي موعدك أونلاين',
+  title: 'صالون لوميير | احجزي موعدك أونلاين — ديمو',
   description:
-    'صفحة حجز تجريبية لكوافير أمل الغالية: خدمات وأسعار واضحة، حجز موعد في دقيقة، ورد فوري على واتساب.',
+    'صفحة حجز تجريبية لصالون تجميل: خدمات وأسعار واضحة، حجز موعد في دقيقة، ورد فوري على واتساب.',
 };
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0d0b09',
+  themeColor: '#efede9',
 };
 
-/* Before first paint: apply the saved theme (espresso is the default) and skip the intro
+/* Before first paint: apply the saved theme (light stone is the default) and skip the intro
    curtain if it already played this session. */
-const bootScript = `try{var d=document.documentElement;d.dataset.theme=localStorage.getItem('salon_theme_v2')==='light'?'light':'dark';if(sessionStorage.getItem('salon_intro'))d.dataset.intro='seen'}catch(e){}`;
+const bootScript = `try{var d=document.documentElement;d.dataset.theme=localStorage.getItem('salon_theme_v3')==='dark'?'dark':'light';if(sessionStorage.getItem('salon_intro'))d.dataset.intro='seen'}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="ar"
       dir="rtl"
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
       className={`${tajawal.variable} ${amiri.variable} ${cormorant.variable}`}
     >

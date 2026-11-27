@@ -1,9 +1,8 @@
 import type { Config } from 'tailwindcss';
 
-/* "Noir & Champagne" tokens. Every colour is an RGB triplet CSS variable (see globals.css),
-   so one set of utilities serves both the espresso (default) and ivory themes. */
+/* "Stone & Ink" tokens. Every colour is an RGB triplet CSS variable (see globals.css),
+   so one set of utilities serves both the light (default) and espresso themes. */
 const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
-const tone = (name: string) => ({ DEFAULT: v(name), em: v(`${name}-em`), soft: v(`${name}-soft`) });
 
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
@@ -22,11 +21,12 @@ const config: Config = {
         muted: v('muted'),
         subtle: v('subtle'),
         line: { DEFAULT: v('line'), strong: v('line-strong') },
-        accent: tone('accent'),
+        accent: { DEFAULT: v('accent'), soft: v('accent-soft') },
+        sel: v('sel'),
+        'on-sel': v('on-sel'),
         red: { DEFAULT: v('red') },
         wa: v('wa'),
         live: v('live'),
-        'on-em': v('on-em'),
       },
       fontSize: {
         caption: ['0.75rem', '1.1rem'],
@@ -37,8 +37,8 @@ const config: Config = {
       },
       borderRadius: { sm: '4px', md: '8px', lg: '12px', xl: '16px', '2xl': '20px', '3xl': '28px', btn: '999px' },
       boxShadow: {
-        float: '0 30px 80px -40px rgb(0 0 0 / 0.55)',
-        glow: '0 0 0 1px rgb(var(--accent) / 0.25), 0 20px 60px -20px rgb(var(--accent) / 0.35)',
+        float: '0 30px 70px -40px rgb(0 0 0 / 0.38)',
+        glow: '0 0 0 1px rgb(var(--sel)), 0 14px 30px -20px rgb(0 0 0 / 0.4)',
       },
       transitionTimingFunction: { out: 'cubic-bezier(0.16, 1, 0.3, 1)' },
       maxWidth: { site: '1280px' },

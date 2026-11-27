@@ -9,25 +9,25 @@ type Origin = { x: number; y: number };
 type ThemeCtx = { theme: Theme; toggleTheme: (origin?: Origin) => void };
 
 const Ctx = createContext<ThemeCtx | null>(null);
-const KEY = 'salon_theme_v2';
+const KEY = 'salon_theme_v3';
 
 type VTDocument = Document & {
   startViewTransition?: (cb: () => void) => { ready: Promise<void> };
 };
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark');
+  const [theme, setTheme] = useState<Theme>('light');
 
   // The boot script in layout.tsx already applied the saved theme; sync state with it.
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+    setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
   }, []);
 
   /* Switches theme with a circular reveal that grows from the toggle button
      (View Transitions API), falling back to an instant switch. */
   const toggleTheme = useCallback((origin?: Origin) => {
     const root = document.documentElement;
-    const next: Theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    const next: Theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     const apply = () => {
       root.dataset.theme = next;
       flushSync(() => setTheme(next));
