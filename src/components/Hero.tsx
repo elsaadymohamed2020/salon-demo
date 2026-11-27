@@ -175,7 +175,13 @@ export default function Hero() {
                 <defs>
                   <path id="seal-path" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
                 </defs>
-                <text className="fill-current" style={{ fontSize: lang === 'ar' ? 10.5 : 8.6, letterSpacing: lang === 'ar' ? 0 : 1.6 }}>
+                {/* direction=ltr anchors the run at the path start; Arabic still shapes and reads RTL
+                    within it. Sizes are tuned so each language's phrase fills ~95% of the ring. */}
+                <text
+                  direction="ltr"
+                  className="fill-current"
+                  style={{ fontSize: lang === 'ar' ? 11.8 : 8.6, letterSpacing: lang === 'ar' ? 0 : 1.6, direction: 'ltr' }}
+                >
                   <textPath href="#seal-path">{t('heroBadge')}</textPath>
                 </text>
               </svg>

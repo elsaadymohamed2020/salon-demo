@@ -249,7 +249,7 @@ export default function Booking() {
                                     <div className="mb-2.5 flex items-center gap-2 text-caption text-subtle">
                                       <g.Icon size={14} strokeWidth={1.5} className="text-accent" /> {g.label}
                                     </div>
-                                    <div dir="ltr" className="grid grid-cols-[repeat(auto-fill,minmax(78px,1fr))] gap-2">
+                                    <div className="grid grid-cols-[repeat(auto-fill,minmax(78px,1fr))] gap-2">
                                       {g.slots.map((s) => {
                                         const sel = b.slot === s.m;
                                         return (
