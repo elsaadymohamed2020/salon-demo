@@ -51,7 +51,7 @@ export default function Services() {
                   initial={{ opacity: 0, y: 18, scale: 0.97 }}
                   animate={{ opacity: 1, y: 0, scale: 1, transition: { delay: Math.min(i * 0.05, 0.4), duration: 0.45, ease: [0.16, 1, 0.3, 1] } }}
                   exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.18 } }}
-                  className={cn(featured && 'col-span-2')}
+                  className={cn(featured && 'lg:col-span-2')}
                 >
                   <button
                     type="button"

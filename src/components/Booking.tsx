@@ -1,6 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
+import { Check, CreditCard, MessageCircle } from 'lucide-react';
 import { CONFIG } from '@/config/salon';
 import { SERVICES } from '@/data/services';
 import { fmtMinutes } from '@/lib/slots';
@@ -61,9 +62,9 @@ export default function Booking() {
                       initial={{ scale: 0.5, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       transition={{ type: 'spring', stiffness: 300, damping: 18, delay: 0.1 }}
-                      className="mx-auto mb-3.5 flex h-16 w-16 items-center justify-center rounded-full bg-green-soft text-[1.8rem] text-green"
+                      className="mx-auto mb-3.5 flex h-16 w-16 items-center justify-center rounded-full bg-green-soft text-green"
                     >
-                      ✓
+                      <Check size={30} strokeWidth={3} />
                     </motion.div>
                     <h3 className="mb-1 text-h4 font-semibold text-ink">{t('doneTitle')}</h3>
                     <p className="mb-4 text-small text-muted">{t('doneText')}</p>
@@ -73,7 +74,7 @@ export default function Booking() {
                       <SummaryRow label={t('price')} value={fmtPrice(b.service!.price)} last />
                     </div>
                     <Button className="w-full sm:w-auto" onClick={() => window.open(b.confirmed!.waUrl, '_blank', 'noopener')}>
-                      💬 {t('sendWa')}
+                      <MessageCircle size={16} /> {t('sendWa')}
                     </Button>
                     <div>
                       <Button variant="outline" size="sm" className="mt-3" onClick={b.resetBooking}>
@@ -183,7 +184,7 @@ export default function Booking() {
                       <SummaryRow label={t('price')} value={fmtPrice(b.service!.price)} last />
                     </div>
                     <div className="mb-4 flex items-start gap-2.5 rounded-sm border border-amber/25 bg-amber-soft px-3.5 py-3 text-small text-amber">
-                      💳 <span>{nm(CONFIG.depositNote)}</span>
+                      <CreditCard size={16} className="mt-0.5 shrink-0" /> <span>{nm(CONFIG.depositNote)}</span>
                     </div>
                     <div className="mb-3.5">
                       <label className="mb-1.5 block text-small font-semibold text-ink">{t('nameLabel')}</label>
@@ -211,7 +212,7 @@ export default function Booking() {
                       <Button variant="outline" onClick={() => b.goStep(2)}>
                         {t('back')}
                       </Button>
-                      <Button onClick={b.confirmBooking}>{t('confirmBtn')} ✓</Button>
+                      <Button onClick={b.confirmBooking}>{t('confirmBtn')} <Check size={16} /></Button>
                     </div>
                   </div>
                 )}

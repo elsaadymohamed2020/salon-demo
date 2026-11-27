@@ -1,6 +1,7 @@
 'use client';
 
 import { motion, type Variants } from 'framer-motion';
+import { MessageCircle, Sparkles } from 'lucide-react';
 import { CONFIG } from '@/config/salon';
 import { SERVICES } from '@/data/services';
 import { nextOpenSlot } from '@/lib/slots';
@@ -61,7 +62,7 @@ export default function Hero() {
               whileTap={{ scale: 0.97 }}
               className="inline-flex h-11 items-center gap-2 rounded-sm border border-line-strong bg-inset/70 px-6 text-body font-semibold text-ink backdrop-blur-sm hover:bg-raised"
             >
-              💬 {t('ctaWa')}
+              <MessageCircle size={16} /> {t('ctaWa')}
             </motion.a>
           </motion.div>
           <motion.div variants={rise} className="mt-9 flex justify-center gap-8 md:justify-start">
@@ -93,8 +94,8 @@ export default function Hero() {
           className="box mx-auto w-full max-w-[360px] bg-inset/85 p-5 shadow-float backdrop-blur-md"
         >
           <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-soft text-[1.2rem]">
-              💇‍♀️
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-soft text-green">
+              <Sparkles size={19} />
             </div>
             <div>
               <b className="block text-body text-ink">{t('cardTitle')}</b>

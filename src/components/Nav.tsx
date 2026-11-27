@@ -3,6 +3,7 @@
 import { CONFIG } from '@/config/salon';
 import { useLang } from '@/context/LangContext';
 import { useTheme } from '@/context/ThemeContext';
+import { Moon, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function Nav() {
@@ -38,7 +39,7 @@ export default function Nav() {
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Light mode' : 'Dark mode'}
           >
-            {theme === 'dark' ? '☀️' : '🌙'}
+            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
           </Button>
           <Button variant="outline" size="sm" onClick={toggleLang}>
             {lang === 'ar' ? 'English' : 'عربي'}
