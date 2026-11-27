@@ -9,6 +9,7 @@ export type Dict = {
   navReviews: string;
   navBooking: string;
   navBot: string;
+  navTeam: string;
   eyebrow: string;
   heroTitle1: string;
   heroTitleEm: string;
@@ -35,6 +36,10 @@ export type Dict = {
   aboutTitle: string;
   aboutText: string;
   aboutPoints: string[];
+  teamEyebrow: string;
+  teamTitle: string;
+  teamSub: string;
+  team: { name: string; role: string; exp: string }[];
   revEyebrow: string;
   revTitle: string;
   revSub: string;
@@ -105,6 +110,7 @@ export const T: Record<Lang, Dict> = {
     navReviews: 'آراء العميلات',
     navBooking: 'احجزي موعدك',
     navBot: 'بوت الواتساب',
+    navTeam: 'فريقنا',
     eyebrow: '✨ حجز أونلاين بدون تليفونات',
     heroTitle1: 'جمالك يستاهل',
     heroTitleEm: 'موعد مظبوط',
@@ -145,6 +151,15 @@ export const T: Record<Lang, Dict> = {
       'تعقيم كامل للأدوات قبل كل عميلة',
       'كوافيرات متخصصات لكل خدمة',
       'ميعادك مظبوط — من غير انتظار',
+    ],
+    teamEyebrow: 'فريقنا',
+    teamTitle: 'الأيدي اللي بتصنع الجمال',
+    teamSub: 'كل وحدة في الفريق متخصصة في مجالها — عشان كل خدمة تطلع بأعلى مستوى.',
+    team: [
+      { name: 'سارة محمود', role: 'مصففة شعر', exp: 'خبرة ١٢ سنة' },
+      { name: 'مريم عبدالله', role: 'خبيرة مكياج', exp: 'خبرة ٩ سنين' },
+      { name: 'هبة السيد', role: 'أخصائية بشرة', exp: 'خبرة ٧ سنين' },
+      { name: 'نورهان علي', role: 'فنية أظافر', exp: 'خبرة ٦ سنين' },
     ],
     revEyebrow: 'كلام عميلاتنا',
     revTitle: 'تقييم 4.9 من أكتر من ٢٬٤٠٠ عميلة',
@@ -232,6 +247,7 @@ export const T: Record<Lang, Dict> = {
     navReviews: 'Reviews',
     navBooking: 'Book now',
     navBot: 'WhatsApp Bot',
+    navTeam: 'Our team',
     eyebrow: '✨ Online booking, no phone calls',
     heroTitle1: 'Your beauty deserves a',
     heroTitleEm: 'perfect slot',
@@ -272,6 +288,15 @@ export const T: Record<Lang, Dict> = {
       'Tools fully sanitized before every client',
       'A specialist for every service',
       'Your slot is exact — no waiting around',
+    ],
+    teamEyebrow: 'Our team',
+    teamTitle: 'The hands behind the beauty',
+    teamSub: 'Every member of the team is a specialist in her field, so every service comes out at its best.',
+    team: [
+      { name: 'Sara Mahmoud', role: 'Hair stylist', exp: '12 years experience' },
+      { name: 'Mariam Abdallah', role: 'Makeup artist', exp: '9 years experience' },
+      { name: 'Heba El-Sayed', role: 'Skin-care specialist', exp: '7 years experience' },
+      { name: 'Nourhan Ali', role: 'Nail technician', exp: '6 years experience' },
     ],
     revEyebrow: 'Client love',
     revTitle: '4.9 rated by 2,400+ clients',

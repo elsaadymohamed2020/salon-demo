@@ -244,3 +244,6 @@
     animation: none !important;
   }
 }
+
+/* Marquee direction helper used by components/magic/marquee.tsx */
+.marquee-reverse { animation-direction: reverse; }
