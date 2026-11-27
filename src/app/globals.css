@@ -88,6 +88,10 @@
   :root[lang='en'] .eyebrow,
   :root[lang='en'] .caps { text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.7rem; }
   :root[lang='en'] .wordmark { text-transform: uppercase; letter-spacing: 0.32em; font-family: var(--font-tajawal), sans-serif; font-weight: 300; }
+  /* Phones: tighter tracking so the spaced wordmark leaves room for the header buttons. */
+  @media (max-width: 639px) {
+    :root[lang='en'] .wordmark { letter-spacing: 0.22em; }
+  }
   :root[lang='en'] .em-italic { font-style: italic; }
 
   /* Emphasised heading words: muted bronze (italic serif in English). */

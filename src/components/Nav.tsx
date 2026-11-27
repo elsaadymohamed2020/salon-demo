@@ -35,7 +35,7 @@ export function Wordmark({ className }: { className?: string }) {
   const { nm } = useLang();
   return (
     <a href="#top" aria-label={nm(CONFIG.salonName)} className={cn('flex flex-col items-center leading-none text-ink', className)}>
-      <span className="wordmark font-display text-[1.7rem] leading-none sm:text-[2rem]">{nm(CONFIG.brandShort)}</span>
+      <span className="wordmark font-display text-[clamp(1.15rem,5.4vw,1.5rem)] leading-none sm:text-[2rem]">{nm(CONFIG.brandShort)}</span>
       <span className="caps mt-1.5 text-[0.62rem] text-subtle">{nm(CONFIG.brandTag)}</span>
     </a>
   );
@@ -134,7 +134,7 @@ export default function Nav() {
         {/* Row 1: actions · wordmark · contact */}
         <div
           className={cn(
-            'wrap grid grid-cols-[1fr_auto_1fr] items-center gap-4 transition-[height] duration-500',
+            'wrap grid grid-cols-[1fr_auto_1fr] items-center gap-2 transition-[height] duration-500 sm:gap-4',
             scrolled ? 'h-[64px] lg:h-[70px]' : 'h-[72px] lg:h-[88px]',
           )}
         >
@@ -148,6 +148,8 @@ export default function Nav() {
             >
               <Menu size={18} strokeWidth={1.5} />
             </button>
+            {/* Phones: theme sits beside the menu so both sides of the logo stay balanced. */}
+            <span className="sm:hidden">{themeBtn}</span>
             <Magnetic className="hidden lg:inline-block">
               <a href="#booking" className="btn-primary inline-flex h-10 items-center gap-2 rounded-full px-5 text-small font-medium">
                 <CalendarDays size={15} strokeWidth={1.75} /> {t('navBooking')}
@@ -168,8 +170,17 @@ export default function Nav() {
             >
               <MessageCircle size={17} strokeWidth={1.5} />
             </a>
-            {themeBtn}
+            <span className="hidden sm:block">{themeBtn}</span>
             <span className="ms-1 hidden sm:block">{langBtn}</span>
+            {/* Phones: compact language switch showing the other language. */}
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label={lang === 'ar' ? 'English' : 'عربي'}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line-strong text-[0.78rem] font-medium text-ink transition-colors hover:border-ink sm:hidden"
+            >
+              {lang === 'ar' ? 'EN' : 'ع'}
+            </button>
             <a
               href="#booking"
               aria-label={t('navBooking')}
