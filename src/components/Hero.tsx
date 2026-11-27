@@ -38,7 +38,7 @@ export default function Hero() {
   // Soft champagne light that follows the pointer.
   const mx = useSpring(useMotionValue(30), { stiffness: 60, damping: 20 });
   const my = useSpring(useMotionValue(35), { stiffness: 60, damping: 20 });
-  const light = useMotionTemplate`radial-gradient(640px circle at ${mx}% ${my}%, rgb(var(--accent) / 0.13), transparent 62%)`;
+  const light = useMotionTemplate`radial-gradient(640px circle at ${mx}% ${my}%, rgb(var(--accent) / 0.10), transparent 62%)`;
   function onMove(e: PointerEvent<HTMLElement>) {
     if (e.pointerType !== 'mouse' || !ref.current) return;
     const r = ref.current.getBoundingClientRect();
@@ -57,7 +57,7 @@ export default function Hero() {
       id="top"
       ref={ref}
       onPointerMove={onMove}
-      className="relative -mt-[72px] flex min-h-[100svh] items-center overflow-hidden pt-[72px]"
+      className="relative flex min-h-[calc(100svh-72px)] items-center overflow-hidden lg:min-h-[calc(100svh-136px)]"
     >
       <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: light }} />
       <div
@@ -160,7 +160,7 @@ export default function Hero() {
               style={{ y: imgY, scale: imgScale }}
               className="h-full w-full object-cover"
             />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
           </motion.div>
 
           {/* Rotating seal */}

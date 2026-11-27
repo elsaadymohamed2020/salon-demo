@@ -4,6 +4,7 @@ export type Review = { name: string; text: string };
 
 export type Dict = {
   demoBadge: string;
+  navHome: string;
   navServices: string;
   navGallery: string;
   navReviews: string;
@@ -152,6 +153,7 @@ export type Dict = {
 export const T: Record<Lang, Dict> = {
   ar: {
     demoBadge: 'نموذج تجريبي',
+    navHome: 'الرئيسية',
     navServices: 'الخدمات',
     navGallery: 'شغلنا',
     navReviews: 'الآراء',
@@ -336,6 +338,7 @@ export const T: Record<Lang, Dict> = {
   },
   en: {
     demoBadge: 'Demo build',
+    navHome: 'Home',
     navServices: 'Services',
     navGallery: 'Lookbook',
     navReviews: 'Reviews',

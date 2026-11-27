@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, MessageCircle, Moon, Sun, X } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, Menu, MessageCircle, Moon, Sun, X } from 'lucide-react';
 import { CONFIG } from '@/config/salon';
 import { useLang } from '@/context/LangContext';
 import { useTheme } from '@/context/ThemeContext';
@@ -29,20 +29,34 @@ function useScrollSpy(ids: string[]) {
   return active;
 }
 
+/* Centered wordmark: brand name over a small spaced tagline. */
+export function Wordmark({ className }: { className?: string }) {
+  const { nm } = useLang();
+  return (
+    <a href="#top" aria-label={nm(CONFIG.salonName)} className={cn('flex flex-col items-center leading-none text-ink', className)}>
+      <span className="wordmark font-display text-[1.7rem] leading-none sm:text-[2rem]">{nm(CONFIG.brandShort)}</span>
+      <span className="caps mt-1.5 text-[0.62rem] text-subtle">{nm(CONFIG.brandTag)}</span>
+    </a>
+  );
+}
+
 export default function Nav() {
-  const { lang, toggleLang, t, nm } = useLang();
+  const { lang, toggleLang, t } = useLang();
   const { theme, toggleTheme } = useTheme();
   const { ready } = useIntro();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const active = useScrollSpy(SPY_IDS);
+  const wa = waLink(CONFIG.whatsappNumber, t('waGreet'));
 
   const links = [
+    { id: 'top', label: t('navHome') },
     { id: 'services', label: t('navServices') },
     { id: 'about', label: t('navAbout') },
     { id: 'gallery', label: t('navGallery') },
     { id: 'team', label: t('navTeam') },
     { id: 'reviews', label: t('navReviews') },
+    { id: 'bot', label: t('navBot') },
     { id: 'visit', label: t('navVisit') },
   ];
 
@@ -78,7 +92,7 @@ export default function Nav() {
       type="button"
       onClick={(e) => toggleTheme({ x: e.clientX, y: e.clientY })}
       aria-label={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-      className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full text-muted transition-colors hover:text-accent"
+      className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full text-muted transition-colors hover:text-ink"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
@@ -98,7 +112,7 @@ export default function Nav() {
     <button
       type="button"
       onClick={toggleLang}
-      className="h-10 rounded-full border border-line-strong px-4 text-[0.78rem] text-ink transition-colors hover:border-accent hover:text-accent"
+      className="h-9 rounded-full border border-line-strong px-4 text-[0.76rem] text-ink transition-colors hover:border-ink"
     >
       {lang === 'ar' ? 'English' : 'عربي'}
     </button>
@@ -111,48 +125,18 @@ export default function Nav() {
         animate={ready ? { y: 0, opacity: 1 } : { y: -24, opacity: 0 }}
         transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
         className={cn(
-          'sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-500',
-          scrolled ? 'border-line/80 bg-canvas/75 backdrop-blur-xl' : 'border-transparent bg-transparent',
+          'sticky top-0 z-50 bg-inset/95 backdrop-blur-xl transition-shadow duration-500',
+          scrolled && 'shadow-[0_10px_30px_-24px_rgb(0_0_0/0.5)]',
         )}
       >
-        <div className="wrap flex h-[72px] items-center justify-between gap-6">
-          <a href="#top" className="group flex items-center gap-3" aria-label={nm(CONFIG.salonName)}>
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/50 font-display text-[1.35rem] leading-none text-accent transition-colors duration-500 group-hover:bg-sel group-hover:text-on-sel">
-              {nm(CONFIG.brandMark)}
-            </span>
-            <span className="font-display text-[1.35rem] leading-none text-ink">{nm(CONFIG.brandShort)}</span>
-          </a>
-
-          <div className="hidden items-center lg:flex">
-            {links.map((l) => (
-              <a
-                key={l.id}
-                href={`#${l.id}`}
-                className={cn(
-                  'relative px-3.5 py-2 text-[0.84rem] transition-colors duration-300',
-                  active === l.id ? 'text-ink' : 'text-muted hover:text-ink',
-                )}
-              >
-                {l.label}
-                {active === l.id && (
-                  <motion.span
-                    layoutId="nav-underline"
-                    className="absolute inset-x-3.5 -bottom-0.5 h-px bg-accent"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                  />
-                )}
-              </a>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            {themeBtn}
-            <span className="hidden sm:block">{langBtn}</span>
-            <Magnetic className="ms-1.5 hidden sm:inline-block">
-              <a href="#booking" className="btn-primary inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-small font-medium">
-                {t('navBooking')}
-              </a>
-            </Magnetic>
+        {/* Row 1: actions · wordmark · contact */}
+        <div
+          className={cn(
+            'wrap grid grid-cols-[1fr_auto_1fr] items-center gap-4 transition-[height] duration-500',
+            scrolled ? 'h-[64px] lg:h-[70px]' : 'h-[72px] lg:h-[88px]',
+          )}
+        >
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -162,6 +146,67 @@ export default function Nav() {
             >
               <Menu size={18} strokeWidth={1.5} />
             </button>
+            <Magnetic className="hidden lg:inline-block">
+              <a href="#booking" className="btn-primary inline-flex h-10 items-center gap-2 rounded-full px-5 text-small font-medium">
+                <CalendarDays size={15} strokeWidth={1.75} /> {t('navBooking')}
+              </a>
+            </Magnetic>
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener"
+              className="hidden h-10 items-center gap-2 rounded-full border border-ink/80 px-5 text-small text-ink transition-colors hover:bg-ink hover:text-canvas xl:inline-flex"
+            >
+              <MessageCircle size={15} strokeWidth={1.75} /> {t('ctaWa')}
+            </a>
+          </div>
+
+          <Wordmark />
+
+          <div className="flex items-center justify-end gap-1">
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener"
+              aria-label="WhatsApp"
+              className="hidden h-10 w-10 items-center justify-center rounded-full text-muted transition-colors hover:text-ink sm:flex"
+            >
+              <MessageCircle size={17} strokeWidth={1.5} />
+            </a>
+            {themeBtn}
+            <span className="ms-1 hidden sm:block">{langBtn}</span>
+            <a
+              href="#booking"
+              aria-label={t('navBooking')}
+              className="btn-primary ms-1 flex h-10 w-10 items-center justify-center rounded-full sm:hidden"
+            >
+              <CalendarDays size={16} />
+            </a>
+          </div>
+        </div>
+
+        {/* Row 2: section links on a hairline band (desktop) */}
+        <div className="hidden border-y border-line bg-canvas/70 lg:block">
+          <div className="wrap flex h-12 items-center justify-center gap-1">
+            {links.map((l) => (
+              <a
+                key={l.id}
+                href={`#${l.id}`}
+                className={cn(
+                  'relative px-4 py-2 text-[0.84rem] transition-colors duration-300',
+                  active === l.id ? 'text-ink' : 'text-muted hover:text-ink',
+                )}
+              >
+                {l.label}
+                {active === l.id && (
+                  <motion.span
+                    layoutId="nav-underline"
+                    className="absolute inset-x-4 -bottom-px h-px bg-ink"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  />
+                )}
+              </a>
+            ))}
           </div>
         </div>
       </motion.nav>
@@ -179,9 +224,7 @@ export default function Nav() {
             exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
             transition={{ duration: 0.7, ease: EASE }}
           >
-            <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgb(var(--accent)/0.12),transparent)]" />
-            <div className="wrap relative flex h-[72px] items-center justify-between">
-              <span className="font-display text-[1.35rem] text-ink">{nm(CONFIG.brandShort)}</span>
+            <div className="wrap relative grid h-[72px] grid-cols-[1fr_auto_1fr] items-center">
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -191,17 +234,19 @@ export default function Nav() {
               >
                 <X size={18} strokeWidth={1.5} />
               </button>
+              <Wordmark />
+              <span />
             </div>
             <nav className="wrap relative flex flex-1 flex-col justify-center">
-              {[...links, { id: 'booking', label: t('navBooking') }].map((l, i) => (
+              {[...links.slice(1), { id: 'booking', label: t('navBooking') }].map((l, i) => (
                 <motion.a
                   key={l.id}
                   href={`#${l.id}`}
                   onClick={(e) => goFromMenu(e, l.id)}
                   initial={{ opacity: 0, y: 28 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.25 + i * 0.06, duration: 0.7, ease: EASE }}
-                  className="group flex items-baseline gap-4 border-b border-line py-3.5 font-display text-[2.1rem] leading-tight text-ink"
+                  transition={{ delay: 0.25 + i * 0.05, duration: 0.7, ease: EASE }}
+                  className="group flex items-baseline gap-4 border-b border-line py-3 font-display text-[1.9rem] leading-tight text-ink"
                 >
                   <span className="num font-sans text-caption text-accent">{String(i + 1).padStart(2, '0')}</span>
                   <span className="transition-colors group-hover:text-accent">{l.label}</span>
@@ -216,12 +261,7 @@ export default function Nav() {
               transition={{ delay: 0.6 }}
             >
               {langBtn}
-              <a
-                href={waLink(CONFIG.whatsappNumber, t('waGreet'))}
-                target="_blank"
-                rel="noopener"
-                className="inline-flex h-10 items-center gap-2 rounded-full bg-wa px-5 text-small text-white"
-              >
+              <a href={wa} target="_blank" rel="noopener" className="inline-flex h-10 items-center gap-2 rounded-full bg-wa px-5 text-small text-white">
                 <MessageCircle size={16} /> {t('ctaWa')}
               </a>
             </motion.div>
