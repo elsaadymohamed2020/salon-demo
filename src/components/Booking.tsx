@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Sun,
   Sunrise,
+  Ticket,
   Timer,
   User,
 } from 'lucide-react';
@@ -26,6 +27,7 @@ import { CATS, type Service } from '@/data/services';
 import { staffById } from '@/data/staff';
 import { staffFor } from '@/lib/availability';
 import { useStore } from '@/store/salon-store';
+import { bestOffer, offerLabel } from '@/lib/campaigns';
 import { toISO } from '@/lib/dates';
 import { fmtMinutes } from '@/lib/slots';
 import { useLang } from '@/context/LangContext';
@@ -71,6 +73,7 @@ export default function Booking() {
   const b = useBooking();
   const store = useStore();
   const [bcat, setBcat] = useState('all');
+  const charged = b.offer ? b.offer.price : b.service?.price ?? 0;
   const stylist = b.confirmed ? staffById(b.confirmed.staffId) : b.staffId !== 'any' ? staffById(b.staffId) : undefined;
 
   const current = b.confirmed ? 4 : b.step;
@@ -120,7 +123,7 @@ export default function Booking() {
                       {start ? `${fmtDate(date)} — ${fmtMinutes(b.slot!)}` : `${b.service.dur} ${t('min')}`}
                     </span>
                   </div>
-                  <b className="num whitespace-nowrap text-small text-accent">{fmtPrice(b.service.price)}</b>
+                  <b className="num whitespace-nowrap text-small text-accent">{fmtPrice(charged)}</b>
                 </div>
               )}
 
@@ -145,7 +148,7 @@ export default function Booking() {
                         [t('svc'), nm(b.service)],
                         [t('dt'), b.confirmed.when],
                         [t('stylistLbl'), stylist ? nm(stylist.name) : '—'],
-                        [t('price'), fmtPrice(b.service.price)],
+                        [t('price'), fmtPrice(charged)],
                       ]}
                     />
                   ) : b.step === 1 ? (
@@ -193,7 +196,15 @@ export default function Booking() {
                                   <Clock size={11} strokeWidth={1.5} /> {s.dur} {t('min')}
                                 </span>
                               </span>
-                              <span className="num whitespace-nowrap text-small font-medium text-accent">{fmtPrice(s.price)}</span>
+                              {(() => {
+                                const o = bestOffer(s, store.campaigns);
+                                return (
+                                  <span className="num flex flex-col items-end whitespace-nowrap leading-tight">
+                                    {o && <span className="text-[0.68rem] text-subtle line-through">{fmtPrice(s.price)}</span>}
+                                    <span className="text-small font-medium text-accent">{fmtPrice(o ? o.price : s.price)}</span>
+                                  </span>
+                                );
+                              })()}
                               <AnimatePresence>
                                 {sel && (
                                   <motion.span
@@ -419,6 +430,9 @@ export default function Booking() {
                 />
                 <TicketRow icon={<Star size={15} strokeWidth={1.5} />} label={t('stylistLbl')} value={stylist ? nm(stylist.name) : b.service ? t('anyStylist') : '—'} />
                 {b.name.trim() && <TicketRow icon={<User size={15} strokeWidth={1.5} />} label={t('nameLabel')} value={b.name.trim()} />}
+                {b.offer && (
+                  <TicketRow icon={<Ticket size={15} strokeWidth={1.5} />} label={t('offerLbl')} value={`${nm(b.offer.campaign.name)} ${offerLabel(b.offer.campaign, fmtPrice)}`} />
+                )}
               </dl>
 
               {/* Perforation */}
@@ -432,14 +446,21 @@ export default function Booking() {
                 <span className="text-small text-muted">{t('total')}</span>
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
-                    key={b.service?.id ?? 'none'}
+                    key={`${b.service?.id ?? 'none'}-${charged}`}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.35, ease: EASE }}
                     className="num font-display text-[2rem] leading-none text-em"
                   >
-                    {b.service ? fmtPrice(b.service.price) : '—'}
+                    {b.service ? (
+                      <span className="flex flex-col items-end">
+                        {b.offer && <span className="font-sans text-caption text-subtle line-through">{fmtPrice(b.service.price)}</span>}
+                        {fmtPrice(charged)}
+                      </span>
+                    ) : (
+                      '—'
+                    )}
                   </motion.span>
                 </AnimatePresence>
               </div>

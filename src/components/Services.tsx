@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Clock } from 'lucide-react';
 import { CATS } from '@/data/services';
 import { useStore } from '@/store/salon-store';
+import { bestOffer, offerLabel } from '@/lib/campaigns';
 import { useLang } from '@/context/LangContext';
 import { useBooking } from '@/context/BookingContext';
 import SectionHead from '@/components/SectionHead';
@@ -17,7 +18,7 @@ import { EASE } from '@/lib/motion';
 export default function Services() {
   const { t, nm, fmtPrice } = useLang();
   const { chooseService } = useBooking();
-  const { services } = useStore(); // live prices: edits in the dashboard show here instantly
+  const { services, campaigns } = useStore(); // live prices and offers from the dashboard
   const [cat, setCat] = useState('all');
   const [hoverId, setHoverId] = useState<number | null>(null);
 
@@ -110,9 +111,20 @@ export default function Services() {
                       </span>
                     </span>
                     <span aria-hidden className="hidden h-px w-[min(14vw,140px)] border-t border-dotted border-line-strong md:block" />
-                    <span className="num shrink-0 whitespace-nowrap text-[0.98rem] text-ink md:text-[1.08rem]">
-                      {fmtPrice(s.price)}
-                    </span>
+                    {(() => {
+                      const o = bestOffer(s, campaigns);
+                      return (
+                        <span className="num flex shrink-0 flex-col items-end whitespace-nowrap leading-tight">
+                          {o && (
+                            <span className="mb-0.5 flex items-center gap-1.5">
+                              <span className="rounded-full bg-sel px-1.5 py-px text-[0.62rem] font-medium text-on-sel">{offerLabel(o.campaign, fmtPrice)}</span>
+                              <span className="text-caption text-subtle line-through">{fmtPrice(s.price)}</span>
+                            </span>
+                          )}
+                          <span className="text-[0.98rem] text-ink md:text-[1.08rem]">{fmtPrice(o ? o.price : s.price)}</span>
+                        </span>
+                      );
+                    })()}
                     <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-all duration-500 group-hover:border-sel group-hover:bg-sel group-hover:text-on-sel sm:flex">
                       <ArrowRight size={16} className="rtl:-scale-x-100" />
                     </span>
@@ -157,7 +169,18 @@ export default function Services() {
                     <div className="caps text-[0.72rem] text-white/75">{catName(preview.cat)}</div>
                     <div className="mt-1.5 font-display text-[1.9rem] leading-tight">{nm(preview)}</div>
                     <div className="num mt-3 flex items-center gap-3 text-small text-white/80">
-                      <span>{fmtPrice(preview.price)}</span>
+                      {(() => {
+                        const o = bestOffer(preview, campaigns);
+                        return o ? (
+                          <span className="flex items-center gap-2">
+                            <span className="line-through opacity-60">{fmtPrice(preview.price)}</span>
+                            <span className="text-white">{fmtPrice(o.price)}</span>
+                            <span className="rounded-full bg-white px-1.5 text-[0.66rem] font-medium text-[#141312]">{offerLabel(o.campaign, fmtPrice)}</span>
+                          </span>
+                        ) : (
+                          <span>{fmtPrice(preview.price)}</span>
+                        );
+                      })()}
                       <span aria-hidden className="h-3 w-px bg-white/30" />
                       <span className="flex items-center gap-1.5">
                         <Clock size={13} strokeWidth={1.5} /> {preview.dur} {t('min')}

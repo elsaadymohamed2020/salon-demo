@@ -7,6 +7,8 @@ import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
 import Ribbon from '@/components/Ribbon';
 import Services from '@/components/Services';
+import Offers from '@/components/Offers';
+import Shop from '@/components/Shop';
 import About from '@/components/About';
 import Gallery from '@/components/Gallery';
 import Team from '@/components/Team';
@@ -30,10 +32,12 @@ export default function Home() {
         <Hero />
         <Ribbon />
         <Services />
+        <Offers />
         <About />
         <Gallery />
         <Team />
         <Testimonials />
+        <Shop />
         <Journal />
         <Booking />
         <BotDemo />

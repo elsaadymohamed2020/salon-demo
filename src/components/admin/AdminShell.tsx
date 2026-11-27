@@ -10,9 +10,13 @@ import {
   CalendarDays,
   ClipboardList,
   Globe,
+  Inbox,
   LayoutDashboard,
+  Megaphone,
   Menu,
   Moon,
+  MoreHorizontal,
+  Package,
   RotateCcw,
   Scissors,
   Sun,
@@ -30,13 +34,17 @@ import { cn } from '@/lib/utils';
 import { EASE } from '@/lib/motion';
 
 const NAV = [
-  { href: '/admin', key: 'overview', Icon: LayoutDashboard, short: { ar: 'الرئيسية', en: 'Home' } },
-  { href: '/admin/calendar', key: 'calendar', Icon: CalendarDays, short: { ar: 'الكالندر', en: 'Calendar' } },
-  { href: '/admin/appointments', key: 'appointments', Icon: ClipboardList, short: { ar: 'الحجوزات', en: 'Bookings' } },
-  { href: '/admin/clients', key: 'clients', Icon: Users, short: { ar: 'العميلات', en: 'Clients' } },
-  { href: '/admin/staff', key: 'staff', Icon: UsersRound, short: { ar: 'الفريق', en: 'Team' } },
-  { href: '/admin/services', key: 'services', Icon: Scissors, short: { ar: 'الخدمات', en: 'Services' } },
+  { href: '/admin', key: 'overview', group: 'ops', tab: true, Icon: LayoutDashboard, short: { ar: 'الرئيسية', en: 'Home' } },
+  { href: '/admin/calendar', key: 'calendar', group: 'ops', tab: true, Icon: CalendarDays, short: { ar: 'الكالندر', en: 'Calendar' } },
+  { href: '/admin/appointments', key: 'appointments', group: 'ops', tab: true, Icon: ClipboardList, short: { ar: 'الحجوزات', en: 'Bookings' } },
+  { href: '/admin/inbox', key: 'inbox', group: 'ops', tab: true, Icon: Inbox, short: { ar: 'الرسائل', en: 'Inbox' } },
+  { href: '/admin/clients', key: 'clients', group: 'growth', tab: false, Icon: Users, short: { ar: 'العميلات', en: 'Clients' } },
+  { href: '/admin/campaigns', key: 'campaigns', group: 'growth', tab: false, Icon: Megaphone, short: { ar: 'الحملات', en: 'Campaigns' } },
+  { href: '/admin/products', key: 'products', group: 'shop', tab: false, Icon: Package, short: { ar: 'المنتجات', en: 'Products' } },
+  { href: '/admin/staff', key: 'staff', group: 'shop', tab: false, Icon: UsersRound, short: { ar: 'الفريق', en: 'Team' } },
+  { href: '/admin/services', key: 'services', group: 'shop', tab: false, Icon: Scissors, short: { ar: 'الخدمات', en: 'Services' } },
 ] as const;
+const GROUPS = ['ops', 'growth', 'shop'] as const;
 
 /* Website ↔ Dashboard switch, shared with the public header. */
 export function SideSwitch({ active, className }: { active: 'site' | 'dash'; className?: string }) {
@@ -77,10 +85,14 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
       <div className="px-4">
         <SideSwitch active="dash" />
       </div>
-      <nav className="mt-6 flex-1 space-y-1 px-3">
-        {NAV.map((n) => {
+      <nav className="slim-scroll mt-5 flex-1 space-y-5 overflow-y-auto px-3">
+        {GROUPS.map((g) => (
+        <div key={g} className="space-y-0.5">
+          <div className="caps px-3 pb-1 text-[0.66rem] text-subtle">{a.groups[g]}</div>
+        {NAV.filter((n) => n.group === g).map((n) => {
           const on = n.href === '/admin' ? pathname === '/admin' : pathname?.startsWith(n.href);
-          const badge = (n.key === 'calendar' || n.key === 'appointments') && store.newIds.length > 0 ? store.newIds.length : 0;
+          const badge =
+            n.key === 'inbox' ? store.unreadTotal : (n.key === 'calendar' || n.key === 'appointments') && store.newIds.length > 0 ? store.newIds.length : 0;
           return (
             <Link
               key={n.href}
@@ -97,6 +109,8 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
             </Link>
           );
         })}
+        </div>
+        ))}
       </nav>
       <div className="m-4 rounded-2xl border border-dashed border-line-strong p-4">
         <div className="flex items-center gap-2 text-caption font-medium text-ink">
@@ -298,18 +312,31 @@ function Shell({ children }: { children: ReactNode }) {
 
       {/* Mobile bottom tabs */}
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
-        <div className="grid grid-cols-6">
-          {NAV.map((n) => {
+        <div className="grid grid-cols-5">
+          {NAV.filter((n) => n.tab).map((n) => {
             const on = n.href === '/admin' ? pathname === '/admin' : pathname?.startsWith(n.href);
+            const badge = n.key === 'inbox' ? store.unreadTotal : 0;
             return (
-              <Link key={n.href} href={n.href} className={cn('flex flex-col items-center gap-1 py-2.5 text-[0.62rem]', on ? 'text-ink' : 'text-subtle')}>
-                <span className={cn('flex h-7 w-11 items-center justify-center rounded-full transition-colors', on && 'bg-sel text-on-sel')}>
+              <Link key={n.href} href={n.href} className={cn('relative flex flex-col items-center gap-1 py-2.5 text-[0.62rem]', on ? 'text-ink' : 'text-subtle')}>
+                <span className={cn('relative flex h-7 w-11 items-center justify-center rounded-full transition-colors', on && 'bg-sel text-on-sel')}>
                   <n.Icon size={16} strokeWidth={1.7} />
+                  {badge > 0 && <span className="num absolute -end-0.5 -top-1 rounded-full bg-rose-500 px-1 text-[0.55rem] font-bold text-white">{badge}</span>}
                 </span>
                 {n.short[lang]}
               </Link>
             );
           })}
+          {(() => {
+            const on = NAV.some((n) => !n.tab && pathname?.startsWith(n.href));
+            return (
+              <button type="button" onClick={() => setDrawer(true)} className={cn('flex flex-col items-center gap-1 py-2.5 text-[0.62rem]', on ? 'text-ink' : 'text-subtle')}>
+                <span className={cn('flex h-7 w-11 items-center justify-center rounded-full transition-colors', on && 'bg-sel text-on-sel')}>
+                  <MoreHorizontal size={16} strokeWidth={1.7} />
+                </span>
+                {a.more}
+              </button>
+            );
+          })()}
         </div>
       </nav>
 

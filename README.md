@@ -9,7 +9,11 @@ A bilingual (Arabic-first RTL + English) salon booking demo built with **Next.js
 | URL | |
 | --- | --- |
 | `/` | موقع الصالون للعميلات — The public salon website |
-| `/admin` | لوحة تحكم الصالون — Salon Dashboard (overview, calendar, appointments, clients, team, services & prices) |
+| `/admin` | لوحة تحكم الصالون — Salon Dashboard (overview, calendar, appointments, inbox, clients, campaigns & offers, products & stock, team, services & prices) |
+
+- **الحملات / Campaigns** (`/admin/campaigns`): عرض بخصم + جمهور + رسالة واتساب + كارت على الموقع. الحملات النشطة بتظهر في قسم "العروض" وبتخصم تلقائيًا في الحجز. — Offer + audience + WhatsApp message + website card; active ones appear in the site's Offers section and discount bookings automatically. Seed data: `src/lib/campaigns.ts`.
+- **الرسائل / Inbox** (`/admin/inbox`): رسايل واتساب وإنستجرام وماسنجر وشات الموقع في مكان واحد، وأي حجز من الموقع بيفتح محادثة. — One inbox for every channel; website bookings open a thread. Seed: `src/data/inbox.ts`.
+- **المنتجات / Products** (`/admin/products`): المخزون والأسعار واللي يظهر في متجر الموقع. — Stock, prices and what appears in the website shop. Seed: `src/data/products.ts`.
 
 الاتنين بيشتغلوا على نفس البيانات التجريبية (`src/store/salon-store.tsx`): أي حجز من الموقع بيظهر فورًا في الكالندر وفيه إشعار، وأي تعديل في الأسعار من اللوحة بيظهر على الموقع، والمواعيد المحجوزة من اللوحة بتتقفل على الموقع.
 

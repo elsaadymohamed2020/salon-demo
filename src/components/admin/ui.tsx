@@ -2,10 +2,11 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, X } from 'lucide-react';
+import { Camera as CameraIcon, Check, Globe as GlobeIcon, MessageCircle as WaIcon, MessagesSquare as MsgrIcon, X } from 'lucide-react';
 import { useLang } from '@/context/LangContext';
 import { A } from '@/lib/admin-i18n';
 import type { Staff } from '@/data/staff';
+import type { Channel } from '@/data/inbox';
 import type { ApptSource, ApptStatus } from '@/store/salon-store';
 import { cn } from '@/lib/utils';
 import { EASE } from '@/lib/motion';
@@ -300,4 +301,43 @@ export function Sparkline({ values, className }: { values: number[]; className?:
 
 export function Skeleton({ className }: { className?: string }) {
   return <div className={cn('animate-pulse rounded-2xl bg-raised', className)} />;
+}
+
+/* ---------- channel badge (brand-coloured, no third-party logos) ---------- */
+const CHANNEL_STYLE: Record<Channel, { bg: string; Icon: typeof WaIcon }> = {
+  whatsapp: { bg: '#25D366', Icon: WaIcon },
+  instagram: { bg: 'linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7)', Icon: CameraIcon },
+  messenger: { bg: 'linear-gradient(45deg,#0695ff,#a334fa 60%,#ff6968)', Icon: MsgrIcon },
+  website: { bg: '#141312', Icon: GlobeIcon },
+};
+
+export function ChannelIcon({ channel, size = 18, className }: { channel: Channel; size?: number; className?: string }) {
+  const s = CHANNEL_STYLE[channel];
+  return (
+    <span
+      className={cn('inline-flex shrink-0 items-center justify-center rounded-full text-white ring-2 ring-surface', className)}
+      style={{ width: size, height: size, background: s.bg }}
+    >
+      <s.Icon size={Math.round(size * 0.55)} strokeWidth={2.2} />
+    </span>
+  );
+}
+
+export function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      onClick={() => onChange(!on)}
+      className={cn('relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-300', on ? 'bg-sel' : 'bg-line-strong')}
+    >
+      <motion.span
+        layout
+        transition={{ type: 'spring', stiffness: 500, damping: 32 }}
+        className={cn('absolute h-5 w-5 rounded-full bg-surface shadow', on ? 'end-0.5' : 'start-0.5')}
+      />
+    </button>
+  );
 }

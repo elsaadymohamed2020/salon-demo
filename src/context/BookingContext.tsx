@@ -9,6 +9,7 @@ import { fmtMinutes, getDates, type Slot } from '@/lib/slots';
 import { assignStaff, slotsFor } from '@/lib/availability';
 import { toISO } from '@/lib/dates';
 import { useStore } from '@/store/salon-store';
+import { bestOffer, type Campaign } from '@/lib/campaigns';
 import { useLang } from './LangContext';
 
 export type Confirmed = { when: string; waUrl: string; staffId: string; apptId: string };
@@ -16,6 +17,7 @@ export type Confirmed = { when: string; waUrl: string; staffId: string; apptId: 
 type BookingCtx = {
   step: number;
   service: Service | null;
+  offer: { campaign: Campaign; price: number } | null;
   staffId: string; // 'any' or a staff id
   dateIdx: number;
   slot: number | null;
@@ -53,6 +55,8 @@ export function BookingProvider({ children }: { children: ReactNode }) {
 
   const dates = useMemo(() => getDates(), []);
   const service = store.services.find((s) => s.id === serviceId) ?? null;
+  // Active website campaigns discount the booking automatically.
+  const offer = service ? bestOffer(service, store.campaigns) : null;
   const durOf = useCallback((id: number) => store.serviceById(id)?.dur ?? 60, [store]);
   // Availability comes from the shared appointment book, so dashboard bookings block slots here.
   const slots = useMemo(
@@ -95,6 +99,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     const day = dates[dateIdx] ?? dates[0];
     const iso = toISO(day);
     const who = staffId === 'any' ? assignStaff(iso, service, slot, store.appts, durOf) : staffId;
+    const charged = offer ? offer.price : service.price;
     const appt = store.addAppt({
       clientName: name.trim(),
       phone: cleanPhone,
@@ -104,14 +109,18 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       start: slot,
       status: 'pending',
       source: 'online',
-      deposit: service.price >= 700 ? 150 : undefined,
+      deposit: charged >= 700 ? 150 : undefined,
+      campaignId: offer?.campaign.id,
+      price: offer ? charged : undefined,
     });
     const when = `${fmtDate(day)} — ${fmtMinutes(slot)}`;
     const stylist = staffById(who);
-    const msg = `${t('bookedMsg')}👤 ${name.trim()}\n📱 ${cleanPhone}\n💇‍♀️ ${nm(service)}${stylist ? ` — ${nm(stylist.name)}` : ''}\n📅 ${when}\n💰 ${fmtPrice(service.price)}`;
+    const msg = `${t('bookedMsg')}👤 ${name.trim()}\n📱 ${cleanPhone}\n💇‍♀️ ${nm(service)}${stylist ? ` — ${nm(stylist.name)}` : ''}\n📅 ${when}\n💰 ${fmtPrice(charged)}${offer ? ` (${offer.campaign.code})` : ''}`;
+    // The booking also opens a conversation in the dashboard inbox.
+    store.startThread('website', appt.clientId, `${t('threadBooked')}${nm(service)} — ${when}`, t('threadReply'));
     const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
     setConfirmed({ when, waUrl, staffId: who, apptId: appt.id });
-  }, [name, phone, service, slot, dates, dateIdx, staffId, store, durOf, t, nm, fmtPrice, fmtDate]);
+  }, [name, phone, service, offer, slot, dates, dateIdx, staffId, store, durOf, t, nm, fmtPrice, fmtDate]);
 
   const resetBooking = useCallback(() => {
     setServiceId(null);
@@ -125,7 +134,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value: BookingCtx = {
-    step, service, staffId, dateIdx, slot, name, phone, errs, confirmed, dates, slots,
+    step, service, offer, staffId, dateIdx, slot, name, phone, errs, confirmed, dates, slots,
     chooseService, pickStaff, pickDate, pickSlot, goStep, setName, setPhone, confirmBooking, resetBooking,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

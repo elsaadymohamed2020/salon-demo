@@ -6,10 +6,14 @@ import type { LocalText } from '@/config/salon';
 import { SERVICES, type Service } from '@/data/services';
 import { SEED_CLIENTS, STAFF } from '@/data/staff';
 import { addDays, nowMinutes, toISO, todayISO } from '@/lib/dates';
+import { seedCampaigns, type Campaign } from '@/lib/campaigns';
+import { PRODUCTS, type Product } from '@/data/products';
+import { SEED_THREADS, type Channel } from '@/data/inbox';
 
 /* ==================== Shared demo data ====================
    One store feeds both the public website and the Salon Dashboard.
    - Seeded history: three weeks back and ten days ahead, generated deterministically per date.
+   - Also: marketing campaigns, retail products and the multi-channel inbox.
    - Everything the visitor does (bookings, status changes, price edits) is saved in localStorage
      on top of the seed, and synced live between open tabs. "Reset demo" clears it. */
 
@@ -30,7 +34,14 @@ export type Appt = {
   note?: string;
   createdAt: number;
   user?: boolean; // created in this browser (not seed)
+  campaignId?: string; // booked with a website offer
+  price?: number; // charged price when it differs from the list price
 };
+
+export type ThreadMsg = { id: string; from: 'client' | 'salon'; text: LocalText | string; at: number; bot?: boolean };
+export type Thread = { id: string; channel: Channel; clientId: string; handle?: string; msgs: ThreadMsg[]; unread: number; last: number };
+type UserMsg = { id: string; threadId: string; from: 'client' | 'salon'; text: string; at: number; bot?: boolean };
+type UserThread = { id: string; channel: Channel; clientId: string; createdAt: number };
 
 export type NewAppt = {
   clientId?: string;
@@ -44,6 +55,8 @@ export type NewAppt = {
   source: ApptSource;
   deposit?: number;
   note?: string;
+  campaignId?: string;
+  price?: number;
 };
 
 type Persist = {
@@ -53,10 +66,29 @@ type Persist = {
   edits: Record<string, Partial<Appt>>;
   prices: Record<number, number>;
   seen: string[];
+  userCampaigns: Campaign[];
+  campaignEdits: Record<string, Partial<Campaign>>;
+  productEdits: Record<string, Partial<Product>>;
+  msgs: UserMsg[];
+  threads: UserThread[];
+  readThreads: Record<string, number>;
 };
 
 const KEY = 'salon_demo_store_v1';
-const EMPTY: Persist = { v: 1, userAppts: [], userClients: [], edits: {}, prices: {}, seen: [] };
+const EMPTY: Persist = {
+  v: 1,
+  userAppts: [],
+  userClients: [],
+  edits: {},
+  prices: {},
+  seen: [],
+  userCampaigns: [],
+  campaignEdits: {},
+  productEdits: {},
+  msgs: [],
+  threads: [],
+  readThreads: {},
+};
 
 /* ---------- deterministic seed ---------- */
 function rng(seedStr: string) {
@@ -141,6 +173,16 @@ type Store = {
   setPrice: (serviceId: number, price: number) => void;
   markSeen: (ids?: string[]) => void;
   reset: () => void;
+  campaigns: Campaign[];
+  addCampaign: (c: Campaign) => void;
+  updateCampaign: (id: string, patch: Partial<Campaign>) => void;
+  products: Product[];
+  updateProduct: (id: string, patch: Partial<Product>) => void;
+  threads: Thread[];
+  unreadTotal: number;
+  sendMessage: (threadId: string, text: string, from?: 'client' | 'salon', bot?: boolean) => void;
+  markThreadRead: (threadId: string) => void;
+  startThread: (channel: Channel, clientId: string, first: string, reply?: string) => string;
 };
 
 const Ctx = createContext<Store | null>(null);
@@ -148,6 +190,8 @@ const Ctx = createContext<Store | null>(null);
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [seed, setSeed] = useState<Appt[]>([]);
+  const [cSeed, setCSeed] = useState<Campaign[]>([]);
+  const [loadedAt, setLoadedAt] = useState(0);
   const [p, setP] = useState<Persist>(EMPTY);
   const pRef = useRef(p);
   pRef.current = p;
@@ -155,6 +199,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   // Client-only: the seed depends on today's date/time, so it is generated after mount.
   useEffect(() => {
     setSeed(seedAppts());
+    setCSeed(seedCampaigns());
+    setLoadedAt(Date.now());
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) setP({ ...EMPTY, ...JSON.parse(raw) });
@@ -195,6 +241,39 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [p.userAppts, p.seen],
   );
 
+  const campaigns = useMemo(
+    () => [...cSeed, ...p.userCampaigns].map((c) => (p.campaignEdits[c.id] ? { ...c, ...p.campaignEdits[c.id] } : c)),
+    [cSeed, p.userCampaigns, p.campaignEdits],
+  );
+  const products = useMemo(() => PRODUCTS.map((x) => (p.productEdits[x.id] ? { ...x, ...p.productEdits[x.id] } : x)), [p.productEdits]);
+
+  // Seeded conversations (times relative to page load) + everything sent in this browser.
+  const threads = useMemo<Thread[]>(() => {
+    if (!loadedAt) return [];
+    const seedT = SEED_THREADS.map((t) => ({
+      id: t.id,
+      channel: t.channel,
+      clientId: t.clientId,
+      handle: t.handle,
+      seedUnread: t.unread,
+      msgs: t.msgs.map((m, i): ThreadMsg => ({ id: `${t.id}-${i}`, from: m.from, text: { ar: m.ar, en: m.en }, at: loadedAt - m.ago * 60000, bot: m.bot })),
+    }));
+    const userT = p.threads.map((t) => ({ id: t.id, channel: t.channel, clientId: t.clientId, handle: undefined as string | undefined, seedUnread: 0, msgs: [] as ThreadMsg[] }));
+    return [...seedT, ...userT]
+      .map((t) => {
+        const own = p.msgs.filter((m) => m.threadId === t.id).map((m): ThreadMsg => ({ id: m.id, from: m.from, text: m.text, at: m.at, bot: m.bot }));
+        const msgs = [...t.msgs, ...own].sort((a, b) => a.at - b.at);
+        const readAt = p.readThreads[t.id];
+        const unread =
+          readAt == null
+            ? t.seedUnread + own.filter((m) => m.from === 'client').length
+            : msgs.filter((m) => m.from === 'client' && m.at > readAt).length;
+        return { id: t.id, channel: t.channel, clientId: t.clientId, handle: t.handle, msgs, unread, last: msgs[msgs.length - 1]?.at ?? 0 };
+      })
+      .sort((a, b) => b.last - a.last);
+  }, [loadedAt, p.threads, p.msgs, p.readThreads]);
+  const unreadTotal = useMemo(() => threads.reduce((sum, t) => sum + t.unread, 0), [threads]);
+
   const serviceById = useCallback((id: number) => services.find((s) => s.id === id), [services]);
   const clientById = useCallback((id: string) => clients.find((c) => c.id === id), [clients]);
 
@@ -227,6 +306,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         note: a.note,
         createdAt: Date.now(),
         user: true,
+        campaignId: a.campaignId,
+        price: a.price,
       };
       commit({ ...cur, userClients, userAppts: [...cur.userAppts, appt] });
       return appt;
@@ -261,14 +342,84 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [commit],
   );
 
+  const addCampaign = useCallback(
+    (c: Campaign) => {
+      const cur = pRef.current;
+      commit({ ...cur, userCampaigns: [...cur.userCampaigns, c] });
+    },
+    [commit],
+  );
+
+  const updateCampaign = useCallback(
+    (id: string, patch: Partial<Campaign>) => {
+      const cur = pRef.current;
+      if (cur.userCampaigns.some((c) => c.id === id))
+        commit({ ...cur, userCampaigns: cur.userCampaigns.map((c) => (c.id === id ? { ...c, ...patch } : c)) });
+      else commit({ ...cur, campaignEdits: { ...cur.campaignEdits, [id]: { ...cur.campaignEdits[id], ...patch } } });
+    },
+    [commit],
+  );
+
+  const updateProduct = useCallback(
+    (id: string, patch: Partial<Product>) => {
+      const cur = pRef.current;
+      commit({ ...cur, productEdits: { ...cur.productEdits, [id]: { ...cur.productEdits[id], ...patch } } });
+    },
+    [commit],
+  );
+
+  const sendMessage = useCallback(
+    (threadId: string, text: string, from: 'client' | 'salon' = 'salon', bot?: boolean) => {
+      const cur = pRef.current;
+      const now = Date.now();
+      const m: UserMsg = { id: `m-${now.toString(36)}${Math.random().toString(36).slice(2, 5)}`, threadId, from, text, at: now, bot };
+      commit({
+        ...cur,
+        msgs: [...cur.msgs, m],
+        readThreads: from === 'salon' ? { ...cur.readThreads, [threadId]: now } : cur.readThreads,
+      });
+    },
+    [commit],
+  );
+
+  const markThreadRead = useCallback(
+    (threadId: string) => {
+      const cur = pRef.current;
+      commit({ ...cur, readThreads: { ...cur.readThreads, [threadId]: Date.now() } });
+    },
+    [commit],
+  );
+
+  const startThread = useCallback(
+    (channel: Channel, clientId: string, first: string, reply?: string) => {
+      const cur = pRef.current;
+      const now = Date.now();
+      const existing = cur.threads.find((t) => t.clientId === clientId && t.channel === channel);
+      const id = existing?.id ?? `ut-${now.toString(36)}`;
+      const msgs: UserMsg[] = [{ id: `m-${now.toString(36)}a`, threadId: id, from: 'client', text: first, at: now }];
+      if (reply) msgs.push({ id: `r-${now.toString(36)}b`, threadId: id, from: 'salon', text: reply, at: now + 1000, bot: true });
+      commit({ ...cur, threads: existing ? cur.threads : [...cur.threads, { id, channel, clientId, createdAt: now }], msgs: [...cur.msgs, ...msgs] });
+      return id;
+    },
+    [commit],
+  );
+
   const reset = useCallback(() => {
     commit(EMPTY);
     setSeed(seedAppts());
+    setCSeed(seedCampaigns());
+    setLoadedAt(Date.now());
   }, [commit]);
 
   const value = useMemo<Store>(
-    () => ({ ready, appts, clients, services, newIds, serviceById, clientById, addAppt, updateAppt, setPrice, markSeen, reset }),
-    [ready, appts, clients, services, newIds, serviceById, clientById, addAppt, updateAppt, setPrice, markSeen, reset],
+    () => ({
+      ready, appts, clients, services, newIds, serviceById, clientById, addAppt, updateAppt, setPrice, markSeen, reset,
+      campaigns, addCampaign, updateCampaign, products, updateProduct, threads, unreadTotal, sendMessage, markThreadRead, startThread,
+    }),
+    [
+      ready, appts, clients, services, newIds, serviceById, clientById, addAppt, updateAppt, setPrice, markSeen, reset,
+      campaigns, addCampaign, updateCampaign, products, updateProduct, threads, unreadTotal, sendMessage, markThreadRead, startThread,
+    ],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

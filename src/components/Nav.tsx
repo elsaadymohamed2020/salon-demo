@@ -12,7 +12,7 @@ import { SideSwitch } from '@/components/admin/AdminShell';
 import { cn } from '@/lib/utils';
 import { EASE, waLink } from '@/lib/motion';
 
-const SPY_IDS = ['top', 'services', 'about', 'gallery', 'team', 'reviews', 'journal', 'booking', 'bot', 'visit'];
+const SPY_IDS = ['top', 'services', 'offers', 'about', 'gallery', 'team', 'reviews', 'shop', 'journal', 'booking', 'bot', 'visit'];
 
 /* Highlights the nav link of the section crossing the middle of the viewport. */
 function useScrollSpy(ids: string[]) {
@@ -53,12 +53,12 @@ export default function Nav() {
   const links = [
     { id: 'top', label: t('navHome') },
     { id: 'services', label: t('navServices') },
-    { id: 'about', label: t('navAbout') },
+    { id: 'offers', label: t('navOffers') },
     { id: 'gallery', label: t('navGallery') },
     { id: 'team', label: t('navTeam') },
+    { id: 'shop', label: t('navShop') },
     { id: 'reviews', label: t('navReviews') },
     { id: 'journal', label: t('navJournal') },
-    { id: 'bot', label: t('navBot') },
     { id: 'visit', label: t('navVisit') },
   ];
 

@@ -97,6 +97,29 @@ export type Dict = {
   getPin: string;
   bookEyebrow: string;
   pickStylist: string;
+  navOffers: string;
+  navShop: string;
+  offEyebrow: string;
+  offTitle: string;
+  offEm: string;
+  offSub: string;
+  daysLeft: string;
+  useCode: string;
+  copied: string;
+  bookOffer: string;
+  offerLbl: string;
+  shopEyebrow: string;
+  shopTitle: string;
+  shopEm: string;
+  shopSub: string;
+  orderWa: string;
+  orderMsg: string;
+  outStock: string;
+  lowStock: string;
+  bestseller: string;
+  shopAll: string;
+  threadBooked: string;
+  threadReply: string;
   anyStylist: string;
   anyHint: string;
   stylistLbl: string;
@@ -296,6 +319,29 @@ export const T: Record<Lang, Dict> = {
     getPin: 'ابعتيلنا ونبعتلك اللوكيشن',
     bookEyebrow: 'الحجز أونلاين',
     pickStylist: 'اختاري الكوافيرة',
+    navOffers: 'العروض',
+    navShop: 'المنتجات',
+    offEyebrow: 'العروض والباقات',
+    offTitle: 'عروض',
+    offEm: 'لفترة محدودة',
+    offSub: 'الخصم بيتطبق تلقائيًا لما تحجزي — ومن غير ما تكتبي كود.',
+    daysLeft: 'باقي {n} يوم',
+    useCode: 'كود',
+    copied: 'اتنسخ ✓',
+    bookOffer: 'احجزي بالعرض',
+    offerLbl: 'عرض',
+    shopEyebrow: 'متجر الصالون',
+    shopTitle: 'منتجات',
+    shopEm: 'بنستخدمها ونثق فيها',
+    shopSub: 'نفس المنتجات اللي بنستخدمها جوه الصالون — اطلبيها على واتساب واستلميها مع ميعادك.',
+    orderWa: 'اطلبي على واتساب',
+    orderMsg: 'أهلاً، عايزة أطلب: ',
+    outStock: 'خلص — راجع قريب',
+    lowStock: 'آخر {n} قطع',
+    bestseller: 'الأكثر مبيعًا',
+    shopAll: 'الكل',
+    threadBooked: 'حجز جديد من الموقع: ',
+    threadReply: 'استلمنا حجزك ✅ هنأكدلك الميعاد على واتساب قريب.',
     anyStylist: 'أي حد متاح',
     anyHint: 'أقرب ميعاد فاضي',
     stylistLbl: 'الكوافيرة',
@@ -504,6 +550,29 @@ export const T: Record<Lang, Dict> = {
     getPin: 'Get the exact pin on WhatsApp',
     bookEyebrow: 'Reserve online',
     pickStylist: 'Choose your stylist',
+    navOffers: 'Offers',
+    navShop: 'Shop',
+    offEyebrow: 'Offers & packages',
+    offTitle: 'Limited-time',
+    offEm: 'offers',
+    offSub: 'The discount is applied automatically when you book — no code needed.',
+    daysLeft: '{n} days left',
+    useCode: 'Code',
+    copied: 'Copied ✓',
+    bookOffer: 'Book with offer',
+    offerLbl: 'Offer',
+    shopEyebrow: 'The salon shop',
+    shopTitle: 'Products',
+    shopEm: 'we use and trust',
+    shopSub: 'The same products we use in the salon — order on WhatsApp and collect them at your appointment.',
+    orderWa: 'Order on WhatsApp',
+    orderMsg: 'Hi, I’d like to order: ',
+    outStock: 'Sold out — back soon',
+    lowStock: 'Only {n} left',
+    bestseller: 'Bestseller',
+    shopAll: 'All',
+    threadBooked: 'New website booking: ',
+    threadReply: 'Got your booking ✅ We’ll confirm your slot on WhatsApp shortly.',
     anyStylist: 'Any available',
     anyHint: 'Earliest open slot',
     stylistLbl: 'Stylist',
