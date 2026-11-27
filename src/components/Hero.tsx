@@ -14,22 +14,38 @@ export default function Hero() {
   const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(t('waGreet'))}`;
 
   return (
-    <header className="glow relative overflow-hidden py-14 md:py-16">
-      <div className="wrap grid items-center gap-10 md:grid-cols-[1.15fr_0.85fr]">
+    <header className="relative overflow-hidden">
+      <div className="hero-media" aria-hidden="true" />
+      <div className="hero-shade" aria-hidden="true" />
+      <div className="wrap relative grid items-center gap-10 py-16 md:grid-cols-[1.15fr_0.85fr] md:py-24">
         <div className="text-center md:text-start">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-green-soft px-3.5 py-1 text-xs font-semibold text-green">
+          <span
+            className="hero-anim mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-inset/70 px-3.5 py-1 text-xs font-semibold text-green backdrop-blur-sm"
+            style={{ animationDelay: '60ms' }}
+          >
             {t('eyebrow')}
           </span>
-          <h1 className="mb-3.5 text-[clamp(1.9rem,5vw,2.9rem)] font-bold text-ink">
+          <h1
+            className="hero-anim mb-3.5 text-[clamp(2rem,5.2vw,3.1rem)] font-bold text-ink"
+            style={{ animationDelay: '160ms' }}
+          >
             {t('heroTitle1')} <em className="not-italic text-green">{t('heroTitleEm')}</em>
             <br />
             {t('heroTitle2')}
           </h1>
-          <p className="mx-auto mb-7 max-w-[46ch] text-[1.02rem] text-muted md:mx-0">{t('lead')}</p>
-          <div className="flex flex-wrap justify-center gap-3 md:justify-start">
+          <p
+            className="hero-anim mx-auto mb-7 max-w-[46ch] text-[1.02rem] text-muted md:mx-0"
+            style={{ animationDelay: '280ms' }}
+          >
+            {t('lead')}
+          </p>
+          <div
+            className="hero-anim flex flex-wrap justify-center gap-3 md:justify-start"
+            style={{ animationDelay: '400ms' }}
+          >
             <a
               href="#booking"
-              className="inline-flex h-11 items-center gap-2 rounded-btn bg-green-em px-6 text-[0.95rem] font-semibold text-white transition-colors hover:bg-green"
+              className="inline-flex h-11 items-center gap-2 rounded-btn bg-green-em px-6 text-[0.95rem] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-green hover:shadow-[0_8px_24px_rgb(var(--green-em)/0.4)]"
             >
               {t('ctaBook')}
             </a>
@@ -37,12 +53,15 @@ export default function Hero() {
               href={waUrl}
               target="_blank"
               rel="noopener"
-              className="inline-flex h-11 items-center gap-2 rounded-btn border border-line-strong bg-surface px-6 text-[0.95rem] font-semibold text-ink transition-colors hover:bg-raised"
+              className="inline-flex h-11 items-center gap-2 rounded-btn border border-line-strong bg-inset/70 px-6 text-[0.95rem] font-semibold text-ink backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-raised"
             >
               💬 {t('ctaWa')}
             </a>
           </div>
-          <div className="mt-9 flex justify-center gap-8 md:justify-start">
+          <div
+            className="hero-anim mt-9 flex justify-center gap-8 md:justify-start"
+            style={{ animationDelay: '520ms' }}
+          >
             <div>
               <b className="num block text-xl font-semibold text-ink">+8</b>
               <span className="text-xs text-subtle">{t('stat1')}</span>
@@ -58,7 +77,10 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="box mx-auto w-full max-w-[360px] p-5">
+        <div
+          className="hero-anim box mx-auto w-full max-w-[360px] bg-inset/85 p-5 shadow-[0_16px_50px_rgb(0_0_0/0.35)] backdrop-blur-md"
+          style={{ animationDelay: '360ms' }}
+        >
           <div className="mb-4 flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-soft text-[1.2rem]">
               💇‍♀️

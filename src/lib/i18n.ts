@@ -1,8 +1,12 @@
 export type Lang = 'ar' | 'en';
 
+export type Review = { name: string; text: string };
+
 export type Dict = {
   demoBadge: string;
   navServices: string;
+  navGallery: string;
+  navReviews: string;
   navBooking: string;
   navBot: string;
   eyebrow: string;
@@ -23,6 +27,27 @@ export type Dict = {
   svcSub: string;
   all: string;
   min: string;
+  galEyebrow: string;
+  galTitle: string;
+  galSub: string;
+  gal: { ar: string; en: string }[];
+  aboutEyebrow: string;
+  aboutTitle: string;
+  aboutText: string;
+  aboutPoints: string[];
+  revEyebrow: string;
+  revTitle: string;
+  revSub: string;
+  reviews: Review[];
+  visitEyebrow: string;
+  visitTitle: string;
+  visitSub: string;
+  hoursTitle: string;
+  hoursLine: string;
+  locTitle: string;
+  locText: string;
+  visitWaTitle: string;
+  visitWaText: string;
   bookTitle: string;
   bookSub: string;
   step1: string;
@@ -76,6 +101,8 @@ export const T: Record<Lang, Dict> = {
   ar: {
     demoBadge: 'نموذج تجريبي',
     navServices: 'الخدمات والأسعار',
+    navGallery: 'شغلنا',
+    navReviews: 'آراء العميلات',
     navBooking: 'احجزي موعدك',
     navBot: 'بوت الواتساب',
     eyebrow: '✨ حجز أونلاين بدون تليفونات',
@@ -96,6 +123,49 @@ export const T: Record<Lang, Dict> = {
     svcSub: 'أسعار واضحة من غير مفاجآت. اضغطي على أي خدمة عشان تبدأي الحجز.',
     all: 'الكل',
     min: 'دقيقة',
+    galEyebrow: 'أجواء الصالون',
+    galTitle: 'شوفي شغلنا عن قرب',
+    galSub: 'لمسة من كل قسم: شعر، بشرة، مكياج، أظافر، وباقات العرايس.',
+    gal: [
+      { ar: 'سيشوار وتصفيف', en: 'Blowout & styling' },
+      { ar: 'تسريحات ولف', en: 'Updos & curls' },
+      { ar: 'مانيكير', en: 'Manicure' },
+      { ar: 'أظافر بتصاميم مميزة', en: 'Signature nail art' },
+      { ar: 'مكياج سواريه', en: 'Evening makeup' },
+      { ar: 'تنظيف بشرة عميق', en: 'Deep facial' },
+      { ar: 'عناية واسترخاء', en: 'Care & relaxation' },
+      { ar: 'باقات العرايس', en: 'Bridal packages' },
+    ],
+    aboutEyebrow: 'حكايتنا',
+    aboutTitle: 'مكان تحسي فيه إنك الأولوية',
+    aboutText:
+      'من أول ما تدخلي، هدفنا إنك تخرجي أحلى وأهدى. فريق متخصص، خامات أصلية، واهتمام بأدق التفاصيل — عشان كده عميلاتنا بيرجعوا تاني.',
+    aboutPoints: [
+      'خامات أصلية ومضمونة ١٠٠٪',
+      'تعقيم كامل للأدوات قبل كل عميلة',
+      'كوافيرات متخصصات لكل خدمة',
+      'ميعادك مظبوط — من غير انتظار',
+    ],
+    revEyebrow: 'كلام عميلاتنا',
+    revTitle: 'تقييم 4.9 من أكتر من ٢٬٤٠٠ عميلة',
+    revSub: 'آراء من عميلات جربوا الحجز أونلاين والخدمة في الصالون.',
+    reviews: [
+      { name: 'سارة م.', text: 'أول مرة أحجز ميعاد من غير ولا مكالمة! اخترت الميعاد واتأكد على طول.' },
+      { name: 'مريم أ.', text: 'المكان نضيف والستاف محترم جدًا، وميعادي بدأ في وقته بالظبط.' },
+      { name: 'نورهان', text: 'عملت عندهم بروتين والنتيجة فوق الوصف. أسعارهم واضحة من الأول.' },
+      { name: 'دينا س.', text: 'بوت الواتساب بيرد في ثواني حتى بالليل، حجزت قص وسيشوار في دقيقة.' },
+      { name: 'هاجر', text: 'مكياج خطوبتي كان من عندهم، كل الناس سألتني مين الكوافير!' },
+      { name: 'أمنية خ.', text: 'التذكير قبل الميعاد بيوم أحسن حاجة، عمري ما نسيت ميعاد تاني.' },
+    ],
+    visitEyebrow: 'مواعيدنا ومكاننا',
+    visitTitle: 'تشرفينا في أي وقت',
+    visitSub: 'الصالون مفتوح كل يوم. احجزي أونلاين أو كلمينا واتساب.',
+    hoursTitle: 'مواعيد العمل',
+    hoursLine: 'يوميًا من ١١ صباحًا لـ ٩ مساءً',
+    locTitle: 'المكان',
+    locText: 'الشرقية، مصر. اللوكيشن بالتفصيل بيوصلك على واتساب أول ما تأكدي حجزك.',
+    visitWaTitle: 'عندك سؤال؟',
+    visitWaText: 'البوت بيرد عليكي في ثواني على واتساب، في أي وقت.',
     bookTitle: 'احجزي في ٣ خطوات',
     bookSub: 'ديمو شغال: جربي الحجز بنفسك زي ما عميلاتك هيجربوا بالظبط.',
     step1: 'الخدمة',
@@ -158,6 +228,8 @@ export const T: Record<Lang, Dict> = {
   en: {
     demoBadge: 'Demo build',
     navServices: 'Services & Prices',
+    navGallery: 'Our work',
+    navReviews: 'Reviews',
     navBooking: 'Book now',
     navBot: 'WhatsApp Bot',
     eyebrow: '✨ Online booking, no phone calls',
@@ -178,6 +250,49 @@ export const T: Record<Lang, Dict> = {
     svcSub: 'Clear prices, no surprises. Tap any service to start booking.',
     all: 'All',
     min: 'min',
+    galEyebrow: 'Inside the salon',
+    galTitle: 'See our work up close',
+    galSub: 'A taste of every corner: hair, skin, makeup, nails, and bridal packages.',
+    gal: [
+      { ar: 'سيشوار وتصفيف', en: 'Blowout & styling' },
+      { ar: 'تسريحات ولف', en: 'Updos & curls' },
+      { ar: 'مانيكير', en: 'Manicure' },
+      { ar: 'أظافر بتصاميم مميزة', en: 'Signature nail art' },
+      { ar: 'مكياج سواريه', en: 'Evening makeup' },
+      { ar: 'تنظيف بشرة عميق', en: 'Deep facial' },
+      { ar: 'عناية واسترخاء', en: 'Care & relaxation' },
+      { ar: 'باقات العرايس', en: 'Bridal packages' },
+    ],
+    aboutEyebrow: 'Our story',
+    aboutTitle: 'A place where you come first',
+    aboutText:
+      'From the moment you walk in, our goal is that you leave more beautiful and more relaxed. A specialized team, genuine products, and care for the smallest details — that is why our clients keep coming back.',
+    aboutPoints: [
+      '100% genuine, guaranteed products',
+      'Tools fully sanitized before every client',
+      'A specialist for every service',
+      'Your slot is exact — no waiting around',
+    ],
+    revEyebrow: 'Client love',
+    revTitle: '4.9 rated by 2,400+ clients',
+    revSub: 'From clients who booked online and visited the salon.',
+    reviews: [
+      { name: 'Sara M.', text: 'First time I book without a single phone call! Picked my slot and got confirmed instantly.' },
+      { name: 'Mariam A.', text: 'Spotless place, respectful staff, and my appointment started exactly on time.' },
+      { name: 'Nourhan', text: 'Did my protein treatment here and the result is beyond words. Clear prices from the start.' },
+      { name: 'Dina S.', text: 'The WhatsApp bot replies in seconds even at night. Booked a cut and blowout in a minute.' },
+      { name: 'Hagar', text: 'My engagement makeup was done here, and everyone asked who my stylist was!' },
+      { name: 'Amnia K.', text: 'The day-before reminder is the best part. I never miss an appointment anymore.' },
+    ],
+    visitEyebrow: 'Hours & location',
+    visitTitle: 'Walk in anytime',
+    visitSub: 'The salon is open every day. Book online or message us on WhatsApp.',
+    hoursTitle: 'Opening hours',
+    hoursLine: 'Daily, 11 AM to 9 PM',
+    locTitle: 'Location',
+    locText: 'Sharqia, Egypt. The exact pin is sent on WhatsApp once you confirm your booking.',
+    visitWaTitle: 'Have a question?',
+    visitWaText: 'The bot answers on WhatsApp in seconds, anytime.',
     bookTitle: 'Book in 3 steps',
     bookSub: 'A working demo: try the booking flow exactly like your clients would.',
     step1: 'Service',

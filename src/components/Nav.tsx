@@ -7,6 +7,12 @@ import { useTheme } from '@/context/ThemeContext';
 export default function Nav() {
   const { lang, toggleLang, t, nm } = useLang();
   const { theme, toggleTheme } = useTheme();
+  const links = [
+    { href: '#services', label: t('navServices') },
+    { href: '#gallery', label: t('navGallery') },
+    { href: '#reviews', label: t('navReviews') },
+    { href: '#booking', label: t('navBooking') },
+  ];
   return (
     <nav className="sticky top-0 z-50 border-b border-line bg-inset/90 backdrop-blur-md">
       <div className="wrap flex h-14 items-center justify-between">
@@ -16,10 +22,12 @@ export default function Nav() {
           </span>
           <span>{nm(CONFIG.brandShort)}</span>
         </div>
-        <div className="hidden gap-5 text-sm text-muted sm:flex">
-          <a href="#services" className="transition-colors hover:text-ink">{t('navServices')}</a>
-          <a href="#booking" className="transition-colors hover:text-ink">{t('navBooking')}</a>
-          <a href="#bot" className="transition-colors hover:text-ink">{t('navBot')}</a>
+        <div className="hidden gap-5 text-sm text-muted md:flex">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className="transition-colors hover:text-ink">
+              {l.label}
+            </a>
+          ))}
         </div>
         <div className="flex items-center gap-2">
           <button

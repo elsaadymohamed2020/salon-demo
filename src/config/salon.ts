@@ -4,7 +4,7 @@ export const CONFIG = {
   brandShort: { ar: 'أمل الغالية', en: 'Amal El-Ghalia' },
   brandMark: 'أ',
   // WhatsApp number that receives bookings (international format, no +).
-  whatsappNumber: '201010664194',
+  whatsappNumber: '201020263297',
   openHour: 11,
   closeHour: 21,
   slotMinutes: 30,

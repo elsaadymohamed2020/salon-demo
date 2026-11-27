@@ -5,6 +5,10 @@ import DemoBar from '@/components/DemoBar';
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
 import Services from '@/components/Services';
+import Gallery from '@/components/Gallery';
+import About from '@/components/About';
+import Testimonials from '@/components/Testimonials';
+import Visit from '@/components/Visit';
 import Booking from '@/components/Booking';
 import BotDemo from '@/components/BotDemo';
 import Features from '@/components/Features';
@@ -21,6 +25,10 @@ export default function Home() {
           <main>
             <Hero />
             <Services />
+            <Gallery />
+            <About />
+            <Testimonials />
+            <Visit />
             <Booking />
             <BotDemo />
             <Features />

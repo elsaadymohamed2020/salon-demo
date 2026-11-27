@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { CATS, SERVICES } from '@/data/services';
 import { useLang } from '@/context/LangContext';
 import { useBooking } from '@/context/BookingContext';
+import Reveal from '@/components/Reveal';
 
 export default function Services() {
   const { t, nm, fmtPrice } = useLang();
@@ -15,11 +16,11 @@ export default function Services() {
   return (
     <section id="services" className="py-14">
       <div className="wrap">
-        <div className="mb-9 text-center">
+        <Reveal className="mb-9 text-center">
           <div className="mb-1.5 text-sm font-semibold text-green">{t('svcEyebrow')}</div>
           <h2 className="text-[clamp(1.4rem,3.4vw,1.9rem)] font-bold text-ink">{t('svcTitle')}</h2>
           <p className="mx-auto mt-2 max-w-[52ch] text-muted">{t('svcSub')}</p>
-        </div>
+        </Reveal>
         <div className="mb-7 flex flex-wrap justify-center gap-2">
           {cats.map((c) => (
             <button
@@ -42,7 +43,7 @@ export default function Services() {
               key={s.id}
               type="button"
               onClick={() => chooseService(s.id, true)}
-              className={`relative rounded-card border bg-surface p-5 text-start transition-all ease-out hover:-translate-y-0.5 hover:border-line-strong ${
+              className={`relative rounded-card border bg-surface p-5 text-start transition-all duration-300 ease-out hover:-translate-y-1 hover:border-green/60 hover:shadow-[0_10px_30px_rgb(0_0_0/0.28)] ${
                 service?.id === s.id ? 'border-green' : 'border-line'
               }`}
             >
