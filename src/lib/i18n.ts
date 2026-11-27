@@ -13,6 +13,21 @@ export type Dict = {
   navTeam: string;
   navAbout: string;
   navVisit: string;
+  navJournal: string;
+  jrEyebrow: string;
+  jrTitle: string;
+  jrEm: string;
+  jrSub: string;
+  kinds: { all: string; article: string; video: string; work: string };
+  kind1: { article: string; video: string; work: string };
+  readMore: string;
+  watch: string;
+  viewWork: string;
+  minRead: string;
+  bookLook: string;
+  pause: string;
+  play: string;
+  videoNote: string;
   menu: string;
   close: string;
   eyebrow: string;
@@ -162,6 +177,21 @@ export const T: Record<Lang, Dict> = {
     navTeam: 'فريقنا',
     navAbout: 'حكايتنا',
     navVisit: 'زورينا',
+    navJournal: 'المدوّنة',
+    jrEyebrow: 'المدوّنة',
+    jrTitle: 'حكايات ونصايح',
+    jrEm: 'ومن شغلنا',
+    jrSub: 'مساحة الصالون ينزّل فيها شغله الجديد، مقالات ونصايح، وفيديوهات قصيرة من جوه الصالون.',
+    kinds: { all: 'الكل', article: 'مقالات', video: 'فيديوهات', work: 'من شغلنا' },
+    kind1: { article: 'مقال', video: 'فيديو', work: 'من شغلنا' },
+    readMore: 'اقرئي المزيد',
+    watch: 'شوفي الفيديو',
+    viewWork: 'شوفي الشغل',
+    minRead: 'دقايق قراءة',
+    bookLook: 'احجزي اللوك ده',
+    pause: 'إيقاف',
+    play: 'تشغيل',
+    videoNote: 'اضغطي يمين أو شمال الفيديو عشان تقدّمي أو ترجعي',
     menu: 'القائمة',
     close: 'إغلاق',
     eyebrow: 'صالون تجميل · تجربة فاخرة',
@@ -347,6 +377,21 @@ export const T: Record<Lang, Dict> = {
     navTeam: 'Team',
     navAbout: 'Story',
     navVisit: 'Visit',
+    navJournal: 'Journal',
+    jrEyebrow: 'The journal',
+    jrTitle: 'Stories, tips',
+    jrEm: '& recent work',
+    jrSub: 'A space for the salon to share new work, beauty tips and short videos from inside the salon.',
+    kinds: { all: 'All', article: 'Articles', video: 'Videos', work: 'Our work' },
+    kind1: { article: 'Article', video: 'Video', work: 'Our work' },
+    readMore: 'Read more',
+    watch: 'Watch',
+    viewWork: 'View the work',
+    minRead: 'min read',
+    bookLook: 'Book this look',
+    pause: 'Pause',
+    play: 'Play',
+    videoNote: 'Tap the sides of the video to skip back or forward',
     menu: 'Menu',
     close: 'Close',
     eyebrow: 'Beauty salon · A refined experience',

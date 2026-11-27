@@ -19,6 +19,7 @@ import SplitWords from '@/components/magic/split-words';
 import Magnetic from '@/components/magic/magnetic';
 import NumberTicker from '@/components/magic/number-ticker';
 import { EASE, waLink } from '@/lib/motion';
+import { cn } from '@/lib/utils';
 
 export default function Hero() {
   const { t, nm, fmtDate, lang } = useLang();
@@ -73,7 +74,12 @@ export default function Hero() {
             {t('eyebrow')}
           </motion.div>
 
-          <h1 className="font-display text-[clamp(2.7rem,7.2vw,5.9rem)] leading-[1.12] text-ink">
+          <h1
+            className={cn(
+              'font-display leading-[1.12] text-ink',
+              lang === 'ar' ? 'text-[clamp(2.7rem,7.2vw,5.9rem)]' : 'text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[1.08]',
+            )}
+          >
             <span className="block">
               <SplitWords text={t('heroTitle1')} trigger={ready} delay={0.15} />
             </span>

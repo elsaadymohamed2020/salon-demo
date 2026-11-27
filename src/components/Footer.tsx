@@ -18,12 +18,13 @@ export default function Footer() {
     { id: 'gallery', label: t('navGallery') },
     { id: 'team', label: t('navTeam') },
     { id: 'reviews', label: t('navReviews') },
+    { id: 'journal', label: t('navJournal') },
     { id: 'booking', label: t('navBooking') },
   ];
   const head = 'caps mb-5 text-[0.78rem] text-white/45';
 
   return (
-    <footer className="relative overflow-hidden bg-[#121211] pb-28 pt-20 text-white/65 md:pb-10">
+    <footer className="relative overflow-hidden bg-[#121211] pb-28 pt-20 text-white/65 md:pb-24">
       <div className="wrap">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>

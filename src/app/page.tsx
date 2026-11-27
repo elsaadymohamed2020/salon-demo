@@ -14,6 +14,7 @@ import About from '@/components/About';
 import Gallery from '@/components/Gallery';
 import Team from '@/components/Team';
 import Testimonials from '@/components/Testimonials';
+import Journal from '@/components/Journal';
 import Booking from '@/components/Booking';
 import BotDemo from '@/components/BotDemo';
 import Visit from '@/components/Visit';
@@ -38,6 +39,7 @@ export default function Home() {
               <Gallery />
               <Team />
               <Testimonials />
+              <Journal />
               <Booking />
               <BotDemo />
               <Visit />

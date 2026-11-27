@@ -24,10 +24,14 @@ Push this repo to GitHub, then in Vercel: **Add New → Project → Import** thi
 
 ## التعديل لأي صالون تاني / Rebrand for another salon
 
-كل بيانات الصالون في مكان واحد — All salon data lives in two files:
+الديمو بيستخدم اسم محايد ("لوميير") ورقم واتساب تجريبي، عشان ينفع يتبعت لأي صالون.
+The demo uses a neutral brand ("Lumière") and a placeholder WhatsApp number, so one link can be shown to any salon.
+
+كل بيانات الصالون في مكان واحد — All salon data lives in three files:
 
 - `src/config/salon.ts` — اسم الصالون، رقم الواتساب، مواعيد الشغل، المدينة، ملاحظة العربون (name, WhatsApp number, working hours, city, deposit note)
 - `src/data/services.ts` — الخدمات والأسعار والمدد (services, prices, durations)
+- `src/data/posts.ts` — المدوّنة: مقالات، فيديوهات، ومن شغلنا (journal: articles, videos, past work). لفيديو حقيقي حطي ملف `.mp4` في `public/videos/` واكتبي مساره في `video` — To use a real clip, drop an `.mp4` in `public/videos/` and set the post's `video` path; otherwise the post's `images` play as an animated reel.
 
 الترجمات في `src/lib/i18n.ts`، ومنطق المواعيد في `src/lib/slots.ts`.
 
@@ -35,11 +39,13 @@ Push this repo to GitHub, then in Vercel: **Add New → Project → Import** thi
 
 ```
 src/
-  app/            Next.js App Router entry (layout, page, globals.css)
-  components/     Nav, Hero, Services, Booking, BotDemo, Features, Footer, FloatingWhatsApp
-  context/        LangContext (AR/EN + RTL/LTR), BookingContext (booking state)
+  app/            Next.js App Router entry (layout, page, globals.css — design tokens)
+  components/     Nav, Hero, Ribbon, Services, About, Gallery, Team, Testimonials, Journal,
+                  Booking, BotDemo, Visit, Footer, FloatingWhatsApp, Preloader, Cursor
+  components/magic/  Motion primitives (split-words, magnetic, tilt, marquee, number-ticker…)
+  context/        LangContext (AR/EN + RTL/LTR), BookingContext, ThemeContext (light / dark)
   config/         Per-salon config
-  data/           Services & categories
+  data/           Services, categories, journal posts
   lib/            i18n dictionary, slot engine, hooks
 ```
 

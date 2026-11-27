@@ -213,12 +213,13 @@
 
 /* Testimonial autoplay: the progress fill's animationend advances the slide, so pausing it pauses autoplay. */
 .rev-fill { width: 0; animation: rev-fill 7s linear forwards; }
+.reel-fill { width: 0; animation: rev-fill 2.6s linear forwards; }
 @keyframes rev-fill { to { width: 100%; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .preloader { display: none; }
   .marquee-track, .animate-spin-slow, .animate-float, .animate-scroll-cue { animation: none !important; }
-  .rev-fill { animation: none; width: 100%; }
+  .rev-fill, .reel-fill { animation: none; width: 100%; }
   .btn-primary::after { display: none; }
 }

@@ -513,6 +513,7 @@ function FloatField({
           inputMode={inputMode}
           autoComplete={autoComplete}
           aria-invalid={!!error}
+          aria-label={label}
           className={cn(
             'peer h-[60px] w-full rounded-2xl border bg-surface/60 pe-4 ps-11 pt-5 text-[0.95rem] text-ink outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-transparent focus:border-accent focus:shadow-[0_0_0_4px_rgb(var(--accent)/0.15)] focus:placeholder:text-subtle/70',
             ltr && 'rtl:text-right',
