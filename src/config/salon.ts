@@ -7,7 +7,7 @@ export const CONFIG = {
   brandTag: { ar: 'صالون تجميل', en: 'Beauty Salon' },
   brandMark: { ar: 'ل', en: 'L' },
   // Demo WhatsApp number (international format, no +). Replace with the salon's real number.
-  whatsappNumber: '201020263297',
+  whatsappNumber: '201000000000',
   openHour: 11,
   closeHour: 21,
   slotMinutes: 30,
