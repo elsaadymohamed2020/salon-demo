@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
+import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -8,6 +9,8 @@ import {
   CalendarPlus,
   Check,
   Clock,
+  LayoutDashboard,
+  Star,
   CreditCard,
   MessageCircle,
   Moon,
@@ -19,7 +22,11 @@ import {
   User,
 } from 'lucide-react';
 import { CONFIG } from '@/config/salon';
-import { CATS, SERVICES, type Service } from '@/data/services';
+import { CATS, type Service } from '@/data/services';
+import { staffById } from '@/data/staff';
+import { staffFor } from '@/lib/availability';
+import { useStore } from '@/store/salon-store';
+import { toISO } from '@/lib/dates';
 import { fmtMinutes } from '@/lib/slots';
 import { useLang } from '@/context/LangContext';
 import { useBooking } from '@/context/BookingContext';
@@ -62,7 +69,9 @@ export default function Booking() {
   const { t, nm, fmtPrice, fmtDate } = useLang();
   const mounted = useMounted();
   const b = useBooking();
+  const store = useStore();
   const [bcat, setBcat] = useState('all');
+  const stylist = b.confirmed ? staffById(b.confirmed.staffId) : b.staffId !== 'any' ? staffById(b.staffId) : undefined;
 
   const current = b.confirmed ? 4 : b.step;
   const steps = [t('step1'), t('step2'), t('step3')];
@@ -79,7 +88,7 @@ export default function Booking() {
     { key: 'afternoon', label: t('afternoon'), Icon: Sun, slots: b.slots.filter((s) => s.m >= 12 * 60 && s.m < 17 * 60) },
     { key: 'evening', label: t('evening'), Icon: Moon, slots: b.slots.filter((s) => s.m >= 17 * 60) },
   ];
-  const svcList = SERVICES.filter((s) => bcat === 'all' || s.cat === bcat);
+  const svcList = store.services.filter((s) => bcat === 'all' || s.cat === bcat);
 
   return (
     <section id="booking" className="relative overflow-hidden py-24 md:py-36">
@@ -125,6 +134,7 @@ export default function Booking() {
                 >
                   {b.confirmed && b.service ? (
                     <Done
+                      dashHref={`/admin/calendar?date=${toISO(date)}&appt=${b.confirmed.apptId}`}
                       onWa={() => window.open(b.confirmed!.waUrl, '_blank', 'noopener')}
                       onCal={() => start && downloadIcs(b.service!, start, `${nm(b.service!)} — ${nm(CONFIG.salonName)}`, nm(CONFIG.city))}
                       onNew={() => {
@@ -134,6 +144,7 @@ export default function Booking() {
                       rows={[
                         [t('svc'), nm(b.service)],
                         [t('dt'), b.confirmed.when],
+                        [t('stylistLbl'), stylist ? nm(stylist.name) : '—'],
                         [t('price'), fmtPrice(b.service.price)],
                       ]}
                     />
@@ -209,6 +220,39 @@ export default function Booking() {
                     </div>
                   ) : b.step === 2 ? (
                     <div>
+                      <StepTitle title={t('pickStylist')} />
+                      <div className="no-scrollbar -mx-1 mb-8 flex gap-2.5 overflow-x-auto px-1 pb-1">
+                        {[{ id: 'any' as const }, ...(b.service ? staffFor(b.service) : [])].map((st) => {
+                          const sel = b.staffId === st.id;
+                          const person = st.id === 'any' ? null : staffById(st.id);
+                          return (
+                            <button
+                              key={st.id}
+                              type="button"
+                              onClick={() => b.pickStaff(st.id)}
+                              aria-pressed={sel}
+                              className={cn(
+                                'flex shrink-0 items-center gap-3 rounded-full border py-1.5 pe-4 ps-1.5 text-start transition-colors duration-300',
+                                sel ? 'border-sel bg-sel text-on-sel' : 'border-line text-ink hover:border-line-strong',
+                              )}
+                            >
+                              {person ? (
+                                <img src={person.img} alt="" width={80} height={80} className="h-10 w-10 rounded-full object-cover" />
+                              ) : (
+                                <span className={cn('flex h-10 w-10 items-center justify-center rounded-full', sel ? 'bg-on-sel/15' : 'bg-accent-soft text-accent')}>
+                                  <Star size={16} strokeWidth={1.6} />
+                                </span>
+                              )}
+                              <span>
+                                <b className="block whitespace-nowrap text-small font-medium">{person ? nm(person.name) : t('anyStylist')}</b>
+                                <span className={cn('num block text-[0.7rem]', sel ? 'opacity-75' : 'text-subtle')}>
+                                  {person ? `★ ${person.rating} · ${nm(person.role)}` : t('anyHint')}
+                                </span>
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
                       <StepTitle title={t('pickDate')} />
                       <div className="no-scrollbar -mx-1 mb-8 flex gap-2.5 overflow-x-auto px-1 pb-1">
                         {b.dates.map((d, i) => {
@@ -373,6 +417,7 @@ export default function Booking() {
                   label={t('duration')}
                   value={b.service ? `${b.service.dur} ${t('min')}` : '—'}
                 />
+                <TicketRow icon={<Star size={15} strokeWidth={1.5} />} label={t('stylistLbl')} value={stylist ? nm(stylist.name) : b.service ? t('anyStylist') : '—'} />
                 {b.name.trim() && <TicketRow icon={<User size={15} strokeWidth={1.5} />} label={t('nameLabel')} value={b.name.trim()} />}
               </dl>
 
@@ -541,11 +586,13 @@ function FloatField({
 }
 
 function Done({
+  dashHref,
   onWa,
   onCal,
   onNew,
   rows,
 }: {
+  dashHref: string;
   onWa: () => void;
   onCal: () => void;
   onNew: () => void;
@@ -620,6 +667,19 @@ function Done({
       <button type="button" onClick={onNew} className="mt-5 text-small text-muted underline decoration-line-strong underline-offset-4 hover:text-accent">
         {t('newBooking')}
       </button>
+      <Link
+        href={dashHref}
+        className="mx-auto mt-6 flex max-w-[440px] items-center gap-3 rounded-2xl border border-dashed border-line-strong px-4 py-3 text-start transition-colors hover:border-ink"
+      >
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sel text-on-sel">
+          <LayoutDashboard size={16} strokeWidth={1.6} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <b className="block text-small font-medium text-ink">{t('inDashboard')}</b>
+          <span className="text-caption text-subtle">{t('openDashboard')}</span>
+        </span>
+        <ArrowRight size={16} className="shrink-0 text-ink rtl:-scale-x-100" />
+      </Link>
       <p className="mt-4 text-caption text-subtle">{t('demoNote')}</p>
     </div>
   );

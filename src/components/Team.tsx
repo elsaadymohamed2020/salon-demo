@@ -3,18 +3,18 @@
 import { CalendarPlus } from 'lucide-react';
 import { useLang } from '@/context/LangContext';
 import { useBooking } from '@/context/BookingContext';
+import { STAFF } from '@/data/staff';
 import SectionHead from '@/components/SectionHead';
 import BlurFade from '@/components/magic/blur-fade';
 import Tilt from '@/components/magic/tilt';
 
-const IMGS = ['/images/team-1.jpg', '/images/team-2.jpg', '/images/team-3.jpg', '/images/team-4.jpg'];
 /* Each specialist's signature service (ids from data/services.ts): hair, makeup, skin, nails. */
 const SIGNATURE = [1, 7, 5, 9];
 
 export default function Team() {
-  const { t } = useLang();
+  const { t, nm } = useLang();
   const { chooseService } = useBooking();
-  const team = t('team');
+  const team = STAFF.map((st) => ({ id: st.id, img: st.img, name: nm(st.name), role: nm(st.role), exp: nm(st.exp) }));
 
   return (
     <section id="team" className="relative bg-inset py-24 md:py-36">
@@ -32,7 +32,7 @@ export default function Team() {
                     />
                     <div className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-raised">
                       <img
-                        src={IMGS[i]}
+                        src={m.img}
                         alt={m.name}
                         width={600}
                         height={800}
@@ -47,7 +47,7 @@ export default function Team() {
                       />
                       <button
                         type="button"
-                        onClick={() => chooseService(SIGNATURE[i], true)}
+                        onClick={() => chooseService(SIGNATURE[i], true, m.id)}
                         aria-label={`${t('teamBook')} — ${m.name}`}
                         className="btn-primary absolute bottom-3 end-3 flex h-10 items-center gap-0 rounded-full px-3 text-small font-medium transition-[gap] duration-500 group-hover:gap-2 md:bottom-4 md:end-4 md:h-11 md:px-3.5"
                       >

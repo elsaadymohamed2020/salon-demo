@@ -96,6 +96,14 @@ export type Dict = {
   closed: string;
   getPin: string;
   bookEyebrow: string;
+  pickStylist: string;
+  anyStylist: string;
+  anyHint: string;
+  stylistLbl: string;
+  inDashboard: string;
+  openDashboard: string;
+  siteTab: string;
+  dashTab: string;
   bookTitle: string;
   bookEm: string;
   bookSub: string;
@@ -287,6 +295,14 @@ export const T: Record<Lang, Dict> = {
     closed: 'مقفول',
     getPin: 'ابعتيلنا ونبعتلك اللوكيشن',
     bookEyebrow: 'الحجز أونلاين',
+    pickStylist: 'اختاري الكوافيرة',
+    anyStylist: 'أي حد متاح',
+    anyHint: 'أقرب ميعاد فاضي',
+    stylistLbl: 'الكوافيرة',
+    inDashboard: 'حجزك وصل لوحة تحكم الصالون دلوقتي',
+    openDashboard: 'شوفيه في الكالندر من ناحية صاحبة الصالون',
+    siteTab: 'الموقع',
+    dashTab: 'لوحة التحكم',
     bookTitle: 'احجزي في',
     bookEm: '٣ خطوات',
     bookSub: 'ديمو شغال: جربي الحجز بنفسك زي ما عميلاتك هيجربوا بالظبط.',
@@ -330,7 +346,7 @@ export const T: Record<Lang, Dict> = {
     botEyebrow: 'الرد الآلي',
     botTitle: 'بوت واتساب يرد على عميلاتك',
     botEm: '٢٤ ساعة',
-    botSub: 'جربي بنفسك: اضغطي على أي سؤال وشوفي البوت بيرد إزاي — من قائمة أسعارك الحقيقية.',
+    botSub: 'اضغطي على أي ميزة وشوفي البوت بيشتغل قدامك بأسعارك ومواعيدك الحقيقية — أو سيبيه يعرض لوحده.',
     tryHint: 'جربي: اضغطي على سؤال',
     waStatus: 'متصل الآن',
     q1: 'الأسعار 💰',
@@ -487,6 +503,14 @@ export const T: Record<Lang, Dict> = {
     closed: 'Closed',
     getPin: 'Get the exact pin on WhatsApp',
     bookEyebrow: 'Reserve online',
+    pickStylist: 'Choose your stylist',
+    anyStylist: 'Any available',
+    anyHint: 'Earliest open slot',
+    stylistLbl: 'Stylist',
+    inDashboard: 'Your booking just landed in the salon dashboard',
+    openDashboard: 'See it on the owner’s calendar',
+    siteTab: 'Website',
+    dashTab: 'Dashboard',
     bookTitle: 'Book in',
     bookEm: 'three steps',
     bookSub: 'A working demo: try the booking flow exactly like your clients would.',
@@ -530,7 +554,7 @@ export const T: Record<Lang, Dict> = {
     botEyebrow: 'Auto-replies',
     botTitle: 'A WhatsApp bot that answers',
     botEm: '24/7',
-    botSub: 'Try it: tap any question and watch the bot answer — from your real price list.',
+    botSub: 'Tap any feature to watch the bot do it live with your real prices and slots, or let it play on its own.',
     tryHint: 'Try it: tap a question',
     waStatus: 'online',
     q1: 'Prices 💰',

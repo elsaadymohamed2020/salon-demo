@@ -9,6 +9,8 @@ import { EASE } from '@/lib/motion';
 
 /* Intro curtain: a gold ring draws around the monogram, then the curtain lifts.
    Plays once per browser session; skipped (via CSS + this effect) under reduced motion. */
+let played = false;
+
 export default function Preloader() {
   const { nm } = useLang();
   const { setReady } = useIntro();
@@ -17,7 +19,7 @@ export default function Preloader() {
   useEffect(() => {
     const root = document.documentElement;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (root.dataset.intro === 'seen' || reduced) {
+    if (root.dataset.intro === 'seen' || played || reduced) {
       setShow(false);
       setReady(true);
       return;
@@ -27,6 +29,7 @@ export default function Preloader() {
     } catch {}
     root.style.overflow = 'hidden';
     const t = window.setTimeout(() => {
+      played = true;
       setShow(false);
       setReady(true);
       root.style.overflow = '';

@@ -8,6 +8,7 @@ import { useLang } from '@/context/LangContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useIntro } from '@/components/providers';
 import Magnetic from '@/components/magic/magnetic';
+import { SideSwitch } from '@/components/admin/AdminShell';
 import { cn } from '@/lib/utils';
 import { EASE, waLink } from '@/lib/motion';
 
@@ -152,14 +153,7 @@ export default function Nav() {
                 <CalendarDays size={15} strokeWidth={1.75} /> {t('navBooking')}
               </a>
             </Magnetic>
-            <a
-              href={wa}
-              target="_blank"
-              rel="noopener"
-              className="hidden h-10 items-center gap-2 rounded-full border border-ink/80 px-5 text-small text-ink transition-colors hover:bg-ink hover:text-canvas xl:inline-flex"
-            >
-              <MessageCircle size={15} strokeWidth={1.75} /> {t('ctaWa')}
-            </a>
+            <SideSwitch active="site" className="hidden w-[230px] lg:flex" />
           </div>
 
           <Wordmark />
@@ -261,9 +255,10 @@ export default function Nav() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
             >
+              <SideSwitch active="site" className="flex-1" />
               {langBtn}
-              <a href={wa} target="_blank" rel="noopener" className="inline-flex h-10 items-center gap-2 rounded-full bg-wa px-5 text-small text-white">
-                <MessageCircle size={16} /> {t('ctaWa')}
+              <a href={wa} target="_blank" rel="noopener" aria-label={t('ctaWa')} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-wa text-white">
+                <MessageCircle size={16} />
               </a>
             </motion.div>
           </motion.div>

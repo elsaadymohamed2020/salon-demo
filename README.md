@@ -4,6 +4,17 @@
 
 A bilingual (Arabic-first RTL + English) salon booking demo built with **Next.js 14 (App Router), TypeScript and Tailwind CSS**. Services with prices, a working 3-step booking flow with live slot logic, WhatsApp confirmation via `wa.me`, and an interactive WhatsApp bot simulation.
 
+## الواجهتين / Two sides, one demo
+
+| URL | |
+| --- | --- |
+| `/` | موقع الصالون للعميلات — The public salon website |
+| `/admin` | لوحة تحكم الصالون — Salon Dashboard (overview, calendar, appointments, clients, team, services & prices) |
+
+الاتنين بيشتغلوا على نفس البيانات التجريبية (`src/store/salon-store.tsx`): أي حجز من الموقع بيظهر فورًا في الكالندر وفيه إشعار، وأي تعديل في الأسعار من اللوحة بيظهر على الموقع، والمواعيد المحجوزة من اللوحة بتتقفل على الموقع.
+
+Both sides share one demo appointment book (`src/store/salon-store.tsx`): a website booking lands in the dashboard calendar with a notification, price edits in the dashboard show on the website, and slots booked from the dashboard close on the website. The seed (3 weeks of history + 10 days ahead) is generated per date; visitor changes are saved in `localStorage`, sync live across open tabs, and "Reset demo" in the sidebar clears them. There is no backend and no login — it's a demo.
+
 ## التشغيل محليًا / Run locally
 
 ```bash

@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Clock } from 'lucide-react';
-import { CATS, SERVICES } from '@/data/services';
+import { CATS } from '@/data/services';
+import { useStore } from '@/store/salon-store';
 import { useLang } from '@/context/LangContext';
 import { useBooking } from '@/context/BookingContext';
 import SectionHead from '@/components/SectionHead';
@@ -16,10 +17,11 @@ import { EASE } from '@/lib/motion';
 export default function Services() {
   const { t, nm, fmtPrice } = useLang();
   const { chooseService } = useBooking();
+  const { services } = useStore(); // live prices: edits in the dashboard show here instantly
   const [cat, setCat] = useState('all');
   const [hoverId, setHoverId] = useState<number | null>(null);
 
-  const list = SERVICES.filter((s) => cat === 'all' || s.cat === cat);
+  const list = services.filter((s) => cat === 'all' || s.cat === cat);
   const preview = list.find((s) => s.id === hoverId) ?? list[0];
   const cats = [{ id: 'all', ar: t('all'), en: t('all') }, ...CATS];
   const catName = (id: string) => nm(CATS.find((c) => c.id === id) ?? { ar: '', en: '' });

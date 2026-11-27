@@ -3,15 +3,20 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { CONFIG } from '@/config/salon';
-import { SERVICES, type Service } from '@/data/services';
-import { fmtMinutes, getDates, getSlots, type Slot } from '@/lib/slots';
+import type { Service } from '@/data/services';
+import { staffById } from '@/data/staff';
+import { fmtMinutes, getDates, type Slot } from '@/lib/slots';
+import { assignStaff, slotsFor } from '@/lib/availability';
+import { toISO } from '@/lib/dates';
+import { useStore } from '@/store/salon-store';
 import { useLang } from './LangContext';
 
-export type Confirmed = { when: string; waUrl: string };
+export type Confirmed = { when: string; waUrl: string; staffId: string; apptId: string };
 
 type BookingCtx = {
   step: number;
   service: Service | null;
+  staffId: string; // 'any' or a staff id
   dateIdx: number;
   slot: number | null;
   name: string;
@@ -20,7 +25,8 @@ type BookingCtx = {
   confirmed: Confirmed | null;
   dates: Date[];
   slots: Slot[];
-  chooseService: (id: number, scroll?: boolean) => void;
+  chooseService: (id: number, fromOutside?: boolean, staffId?: string) => void;
+  pickStaff: (id: string) => void;
   pickDate: (i: number) => void;
   pickSlot: (m: number) => void;
   goStep: (n: number) => void;
@@ -34,8 +40,10 @@ const Ctx = createContext<BookingCtx | null>(null);
 
 export function BookingProvider({ children }: { children: ReactNode }) {
   const { t, nm, fmtPrice, fmtDate } = useLang();
+  const store = useStore();
   const [step, setStep] = useState(1);
   const [serviceId, setServiceId] = useState<number | null>(null);
+  const [staffId, setStaffId] = useState('any');
   const [dateIdx, setDateIdx] = useState(0);
   const [slot, setSlot] = useState<number | null>(null);
   const [name, setName] = useState('');
@@ -44,22 +52,30 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   const [confirmed, setConfirmed] = useState<Confirmed | null>(null);
 
   const dates = useMemo(() => getDates(), []);
-  const service = SERVICES.find((s) => s.id === serviceId) ?? null;
+  const service = store.services.find((s) => s.id === serviceId) ?? null;
+  const durOf = useCallback((id: number) => store.serviceById(id)?.dur ?? 60, [store]);
+  // Availability comes from the shared appointment book, so dashboard bookings block slots here.
   const slots = useMemo(
-    () => (service ? getSlots(dates[dateIdx] ?? dates[0], service) : []),
-    [service, dates, dateIdx]
+    () => (service && store.ready ? slotsFor(dates[dateIdx] ?? dates[0], service, staffId, store.appts, durOf) : []),
+    [service, staffId, dates, dateIdx, store.ready, store.appts, durOf],
   );
 
-  /* From the booking panel: just select. From anywhere else on the page (menu, team):
+  /* From the booking panel: just select. From anywhere else on the page (menu, team, journal):
      select, skip straight to picking a time, and scroll the booking panel into view. */
-  const chooseService = useCallback((id: number, fromOutside = false) => {
+  const chooseService = useCallback((id: number, fromOutside = false, staff?: string) => {
     setServiceId(id);
     setSlot(null);
     setConfirmed(null);
+    setStaffId(staff ?? 'any');
     if (fromOutside) {
       setStep(2);
       document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
     }
+  }, []);
+
+  const pickStaff = useCallback((id: string) => {
+    setStaffId(id);
+    setSlot(null);
   }, []);
 
   const pickDate = useCallback((i: number) => {
@@ -68,7 +84,6 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const pickSlot = useCallback((m: number) => setSlot(m), []);
-
   const goStep = useCallback((n: number) => setStep(n), []);
 
   const confirmBooking = useCallback(() => {
@@ -77,14 +92,30 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     const okPhone = /^01[0-9]{9}$/.test(cleanPhone);
     setErrs({ name: !okName, phone: !okPhone });
     if (!okName || !okPhone || !service || slot == null) return;
-    const when = `${fmtDate(dates[dateIdx] ?? dates[0])} — ${fmtMinutes(slot)}`;
-    const msg = `${t('bookedMsg')}👤 ${name.trim()}\n📱 ${cleanPhone}\n💇‍♀️ ${nm(service)}\n📅 ${when}\n💰 ${fmtPrice(service.price)}`;
+    const day = dates[dateIdx] ?? dates[0];
+    const iso = toISO(day);
+    const who = staffId === 'any' ? assignStaff(iso, service, slot, store.appts, durOf) : staffId;
+    const appt = store.addAppt({
+      clientName: name.trim(),
+      phone: cleanPhone,
+      serviceId: service.id,
+      staffId: who,
+      date: iso,
+      start: slot,
+      status: 'pending',
+      source: 'online',
+      deposit: service.price >= 700 ? 150 : undefined,
+    });
+    const when = `${fmtDate(day)} — ${fmtMinutes(slot)}`;
+    const stylist = staffById(who);
+    const msg = `${t('bookedMsg')}👤 ${name.trim()}\n📱 ${cleanPhone}\n💇‍♀️ ${nm(service)}${stylist ? ` — ${nm(stylist.name)}` : ''}\n📅 ${when}\n💰 ${fmtPrice(service.price)}`;
     const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-    setConfirmed({ when, waUrl });
-  }, [name, phone, service, slot, dates, dateIdx, t, nm, fmtPrice, fmtDate]);
+    setConfirmed({ when, waUrl, staffId: who, apptId: appt.id });
+  }, [name, phone, service, slot, dates, dateIdx, staffId, store, durOf, t, nm, fmtPrice, fmtDate]);
 
   const resetBooking = useCallback(() => {
     setServiceId(null);
+    setStaffId('any');
     setSlot(null);
     setStep(1);
     setConfirmed(null);
@@ -94,8 +125,8 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value: BookingCtx = {
-    step, service, dateIdx, slot, name, phone, errs, confirmed, dates, slots,
-    chooseService, pickDate, pickSlot, goStep, setName, setPhone, confirmBooking, resetBooking,
+    step, service, staffId, dateIdx, slot, name, phone, errs, confirmed, dates, slots,
+    chooseService, pickStaff, pickDate, pickSlot, goStep, setName, setPhone, confirmBooking, resetBooking,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

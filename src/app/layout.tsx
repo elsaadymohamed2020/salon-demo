@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Amiri, Cormorant_Garamond, Tajawal } from 'next/font/google';
 import './globals.css';
+import AppProviders from '@/components/app-providers';
 
 const tajawal = Tajawal({
   subsets: ['arabic', 'latin'],
@@ -49,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="font-sans">
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        {children}
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );
