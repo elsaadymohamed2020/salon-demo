@@ -6,7 +6,7 @@ import { useLang } from '@/context/LangContext';
 export default function Footer() {
   const { t, nm } = useLang();
   return (
-    <footer className="border-t border-line bg-inset py-8 text-center text-[0.83rem] text-subtle">
+    <footer className="border-t border-line bg-inset pb-24 pt-8 text-center md:pb-8 text-[0.83rem] text-subtle">
       <div className="wrap">
         <div className="mb-1 font-semibold text-ink">{nm(CONFIG.brandShort)}</div>
         <p>{nm(CONFIG.city)}</p>
