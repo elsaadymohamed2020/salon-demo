@@ -21,7 +21,7 @@ export default function Services() {
           <h2 className="text-[clamp(1.4rem,3.4vw,1.9rem)] font-bold text-ink">{t('svcTitle')}</h2>
           <p className="mx-auto mt-2 max-w-[52ch] text-muted">{t('svcSub')}</p>
         </Reveal>
-        <div className="mb-7 flex flex-wrap justify-center gap-2">
+        <Reveal className="mb-7 flex flex-wrap justify-center gap-2">
           {cats.map((c) => (
             <button
               key={c.id}
@@ -36,29 +36,43 @@ export default function Services() {
               {nm(c)}
             </button>
           ))}
-        </div>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3.5">
-          {list.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => chooseService(s.id, true)}
-              className={`relative rounded-card border bg-surface p-5 text-start transition-all duration-300 ease-out hover:-translate-y-1 hover:border-green/60 hover:shadow-[0_10px_30px_rgb(0_0_0/0.28)] ${
-                service?.id === s.id ? 'border-green' : 'border-line'
-              }`}
-            >
-              {s.badge && (
-                <span className="absolute end-3 top-3 rounded-full bg-amber-soft px-2.5 py-0.5 text-[0.68rem] font-semibold text-amber">
-                  {nm(s.badge)}
-                </span>
-              )}
-              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-btn bg-green-soft text-[1.25rem]">
-                {s.icon}
-              </div>
-              <h3 className="mb-0.5 text-[0.98rem] font-semibold text-ink">{nm(s)}</h3>
-              <div className="num text-xs text-subtle">⏱ {s.dur} {t('min')}</div>
-              <div className="num mt-2 text-[1.05rem] font-semibold text-green">{fmtPrice(s.price)}</div>
-            </button>
+        </Reveal>
+        <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-3 xl:grid-cols-4">
+          {list.map((s, i) => (
+            <Reveal key={s.id} delay={(i % 4) * 70} className="h-full">
+              <button
+                type="button"
+                onClick={() => chooseService(s.id, true)}
+                className={`group relative block h-full w-full overflow-hidden rounded-card border text-start transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_14px_36px_rgb(0_0_0/0.4)] active:scale-[0.98] ${
+                  service?.id === s.id
+                    ? 'border-green ring-2 ring-green/50'
+                    : 'border-line hover:border-line-strong'
+                }`}
+              >
+                <div className="aspect-[4/3] w-full overflow-hidden">
+                  <img
+                    src={s.img}
+                    alt={nm(s)}
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]"
+                  />
+                </div>
+                {s.badge && (
+                  <span className="absolute end-2.5 top-2.5 rounded-full bg-amber-soft/95 px-2.5 py-0.5 text-[0.68rem] font-semibold text-amber backdrop-blur-sm">
+                    {nm(s.badge)}
+                  </span>
+                )}
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3.5 pb-3 pt-12">
+                  <h3 className="text-[0.95rem] font-semibold text-white">{nm(s)}</h3>
+                  <div className="mt-0.5 flex items-baseline justify-between gap-2">
+                    <span className="num text-[0.72rem] text-white/70">⏱ {s.dur} {t('min')}</span>
+                    <b className="num text-[1.02rem] font-semibold text-[#7ee2a8]">{fmtPrice(s.price)}</b>
+                  </div>
+                </div>
+              </button>
+            </Reveal>
           ))}
         </div>
       </div>
