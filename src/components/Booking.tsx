@@ -9,7 +9,7 @@ import { useLang } from '@/context/LangContext';
 import { useBooking } from '@/context/BookingContext';
 import { useMounted } from '@/lib/useMounted';
 import { Button } from '@/components/ui/button';
-import BlurFade from '@/components/magic/blur-fade';
+import SectionHead from '@/components/SectionHead';
 
 export default function Booking() {
   const { t, nm, fmtPrice, fmtDate } = useLang();
@@ -17,13 +17,10 @@ export default function Booking() {
   const b = useBooking();
 
   return (
-    <section id="booking" className="py-20">
+    <section id="booking" className="py-16 md:py-28">
       <div className="wrap">
-        <div className="rounded-xl border border-line bg-inset px-4 py-12 sm:px-8">
-          <BlurFade className="mb-8 text-center">
-            <h2 className="text-[clamp(1.4rem,3.4vw,1.9rem)] font-bold text-ink">{t('bookTitle')}</h2>
-            <p className="mx-auto mt-2 max-w-[52ch] text-muted">{t('bookSub')}</p>
-          </BlurFade>
+        <div className="border border-line bg-inset px-4 py-14 sm:px-10 md:py-20">
+          <SectionHead title={t('bookTitle')} sub={t('bookSub')} className="mb-10" />
 
           <div className="mb-7 flex flex-wrap justify-center gap-2">
             {[1, 2, 3].map((n) => (
@@ -31,13 +28,13 @@ export default function Booking() {
                 key={n}
                 className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-caption font-semibold transition-colors ${
                   b.step === n && !b.confirmed
-                    ? 'border-green-em bg-green-em text-white'
+                    ? 'border-accent-em bg-accent-em text-on-em'
                     : 'border-line text-subtle'
                 }`}
               >
                 <span
                   className={`num flex h-5 w-5 items-center justify-center rounded-full text-[0.7rem] ${
-                    b.step === n && !b.confirmed ? 'bg-white/20 text-white' : 'bg-raised text-muted'
+                    b.step === n && !b.confirmed ? 'bg-on-em/20 text-on-em' : 'bg-raised text-muted'
                   }`}
                 >
                   {n}
@@ -47,7 +44,7 @@ export default function Booking() {
             ))}
           </div>
 
-          <div className="box mx-auto max-w-[640px] p-5 shadow-card sm:p-6">
+          <div className="box mx-auto max-w-[640px] p-6 sm:p-8">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={b.confirmed ? 'done' : `step-${b.step}`}
@@ -62,14 +59,14 @@ export default function Booking() {
                       initial={{ scale: 0.5, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       transition={{ type: 'spring', stiffness: 300, damping: 18, delay: 0.1 }}
-                      className="mx-auto mb-3.5 flex h-16 w-16 items-center justify-center rounded-full bg-green-soft text-green"
+                      className="mx-auto mb-3.5 flex h-16 w-16 items-center justify-center rounded-full bg-accent-soft text-accent"
                     >
                       <Check size={30} strokeWidth={3} />
                     </motion.div>
                     <h3 className="mb-1 text-h4 font-semibold text-ink">{t('doneTitle')}</h3>
                     <p className="mb-4 text-small text-muted">{t('doneText')}</p>
                     <div className="mb-4 rounded-sm border border-line bg-inset p-4 text-start">
-                      <SummaryRow label={t('svc')} value={`${b.service!.icon} ${nm(b.service!)}`} />
+                      <SummaryRow label={t('svc')} value={nm(b.service!)} />
                       <SummaryRow label={t('dt')} value={b.confirmed.when} />
                       <SummaryRow label={t('price')} value={fmtPrice(b.service!.price)} last />
                     </div>
@@ -95,15 +92,15 @@ export default function Booking() {
                           onClick={() => b.chooseService(s.id)}
                           className={`flex w-full items-center justify-between gap-2.5 rounded-sm border px-4 py-2.5 text-start transition-colors ${
                             b.service?.id === s.id
-                              ? 'border-green bg-green-soft'
+                              ? 'border-accent bg-accent-soft'
                               : 'border-line bg-canvas hover:border-line-strong'
                           }`}
                         >
                           <span>
-                            <b className="block text-body text-ink">{s.icon} {nm(s)}</b>
-                            <small className="num text-caption text-subtle">⏱ {s.dur} {t('min')}</small>
+                            <b className="block text-body text-ink">{nm(s)}</b>
+                            <small className="num text-caption text-subtle">{s.dur} {t('min')}</small>
                           </span>
-                          <span className="num whitespace-nowrap font-semibold text-green">{fmtPrice(s.price)}</span>
+                          <span className="num whitespace-nowrap font-semibold text-accent">{fmtPrice(s.price)}</span>
                         </button>
                       ))}
                     </div>
@@ -118,7 +115,7 @@ export default function Booking() {
                   <div>
                     <h3 className="mb-1 text-h4 font-semibold text-ink">{t('pickDate')}</h3>
                     <div className="mb-4 text-small text-muted">
-                      {b.service!.icon} {nm(b.service!)} — <span className="num">{fmtPrice(b.service!.price)}</span>
+                      {nm(b.service!)} — <span className="num">{fmtPrice(b.service!.price)}</span>
                     </div>
                     <div className="slim-scroll mb-4 flex gap-2 overflow-x-auto pb-2">
                       {b.dates.map((d, i) => (
@@ -128,7 +125,7 @@ export default function Booking() {
                           onClick={() => b.pickDate(i)}
                           className={`min-w-16 shrink-0 rounded-sm border px-1.5 py-2 text-center transition-colors ${
                             b.dateIdx === i
-                              ? 'border-green bg-green-soft'
+                              ? 'border-accent bg-accent-soft'
                               : 'border-line bg-canvas hover:border-line-strong'
                           }`}
                         >
@@ -151,7 +148,7 @@ export default function Booking() {
                               s.booked
                                 ? 'cursor-not-allowed border-line bg-inset text-subtle opacity-40 line-through'
                                 : b.slot === s.m
-                                  ? 'border-green-em bg-green-em text-white'
+                                  ? 'border-accent-em bg-accent-em text-on-em'
                                   : 'border-line bg-canvas text-ink hover:border-line-strong'
                             }`}
                           >
@@ -176,7 +173,7 @@ export default function Booking() {
                     <h3 className="mb-1 text-h4 font-semibold text-ink">{t('yourData')}</h3>
                     <div className="mb-4 text-small text-muted">{t('summary')}</div>
                     <div className="mb-4 rounded-sm border border-line bg-inset p-4">
-                      <SummaryRow label={t('svc')} value={`${b.service!.icon} ${nm(b.service!)}`} />
+                      <SummaryRow label={t('svc')} value={nm(b.service!)} />
                       <SummaryRow
                         label={t('dt')}
                         value={`${fmtDate(b.dates[b.dateIdx] ?? b.dates[0])} — ${b.slot != null ? fmtMinutes(b.slot) : ''}`}

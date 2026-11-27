@@ -1,21 +1,14 @@
 'use client';
 
-import { motion, type Variants } from 'framer-motion';
-import { MessageCircle, Sparkles } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { MessageCircle } from 'lucide-react';
 import { CONFIG } from '@/config/salon';
 import { SERVICES } from '@/data/services';
 import { nextOpenSlot } from '@/lib/slots';
 import { useLang } from '@/context/LangContext';
 import { useMounted } from '@/lib/useMounted';
-import Spotlight from '@/components/magic/spotlight';
-import NumberTicker from '@/components/magic/number-ticker';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const stagger: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } } };
-const rise: Variants = {
-  hidden: { opacity: 0, y: 22 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
-};
 
 export default function Hero() {
   const { t, nm, fmtPrice, fmtDate } = useLang();
@@ -25,101 +18,79 @@ export default function Hero() {
   const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(t('waGreet'))}`;
 
   return (
-    <header className="relative overflow-hidden">
-      <div className="hero-media" aria-hidden="true" />
-      <div className="hero-shade" aria-hidden="true" />
-      <Spotlight />
-      <div className="wrap relative grid items-center gap-10 py-16 md:grid-cols-[1.15fr_0.85fr] md:py-24">
-        <motion.div variants={stagger} initial="hidden" animate="show" className="text-center md:text-start">
-          <motion.span
-            variants={rise}
-            className="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-inset/70 px-3.5 py-1 text-caption font-semibold text-green backdrop-blur-sm"
-          >
-            {t('eyebrow')}
-          </motion.span>
-          <motion.h1 variants={rise} className="mb-3.5 text-[clamp(2rem,5.2vw,3.1rem)] font-bold leading-[1.25] text-ink">
-            {t('heroTitle1')} <em className="not-italic text-green">{t('heroTitleEm')}</em>
+    <header id="top" className="relative">
+      <div className="wrap grid items-center gap-14 pb-16 pt-14 md:grid-cols-[1.05fr_0.95fr] md:gap-20 md:pb-28 md:pt-24">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: EASE }}
+          className="text-center md:text-start"
+        >
+          <div className="eyebrow">{t('eyebrow').replace(/^[^A-Za-z0-9\u0600-\u06FF]+/, '')}</div>
+          <h1 className="font-display text-[clamp(2.5rem,6.4vw,5rem)] leading-[1.3] text-ink">
+            {t('heroTitle1')} <em className="not-italic text-accent">{t('heroTitleEm')}</em>
             <br />
             {t('heroTitle2')}
-          </motion.h1>
-          <motion.p variants={rise} className="mx-auto mb-7 max-w-[46ch] text-h4 font-normal text-muted md:mx-0">
-            {t('lead')}
-          </motion.p>
-          <motion.div variants={rise} className="flex flex-wrap justify-center gap-3 md:justify-start">
-            <motion.a
+          </h1>
+          <p className="mx-auto mt-7 max-w-[44ch] text-[1.08rem] leading-[1.95] text-muted md:mx-0">{t('lead')}</p>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 md:justify-start">
+            <a
               href="#booking"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex h-11 items-center gap-2 rounded-sm bg-green-em px-6 text-body font-semibold text-white hover:bg-green hover:shadow-glow"
+              className="inline-flex h-12 items-center rounded-btn bg-accent-em px-9 text-body font-medium text-on-em transition-opacity hover:opacity-85"
             >
               {t('ctaBook')}
-            </motion.a>
-            <motion.a
+            </a>
+            <a
               href={waUrl}
               target="_blank"
               rel="noopener"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex h-11 items-center gap-2 rounded-sm border border-line-strong bg-inset/70 px-6 text-body font-semibold text-ink backdrop-blur-sm hover:bg-raised"
+              className="inline-flex items-center gap-2 border-b border-line-strong pb-1 text-body text-ink transition-colors hover:border-accent hover:text-accent"
             >
-              <MessageCircle size={16} /> {t('ctaWa')}
-            </motion.a>
-          </motion.div>
-          <motion.div variants={rise} className="mt-9 flex justify-center gap-8 md:justify-start">
-            <div>
-              <b className="num block text-h3 font-semibold text-ink">
-                +<NumberTicker value={8} locale="en-US" />
-              </b>
-              <span className="text-caption text-subtle">{t('stat1')}</span>
-            </div>
-            <div>
-              <b className="num block text-h3 font-semibold text-ink">
-                +<NumberTicker value={2400} locale="en-US" />
-              </b>
-              <span className="text-caption text-subtle">{t('stat2')}</span>
-            </div>
-            <div>
-              <b className="num block text-h3 font-semibold text-ink">
-                <NumberTicker value={4.9} decimals={1} locale="en-US" />★
-              </b>
-              <span className="text-caption text-subtle">{t('stat3')}</span>
-            </div>
-          </motion.div>
+              <MessageCircle size={16} strokeWidth={1.5} /> {t('ctaWa')}
+            </a>
+          </div>
+          <dl className="mt-14 grid grid-cols-3 border-t border-line pt-7 text-center md:text-start">
+            {[
+              ['+8', t('stat1')],
+              ['+2400', t('stat2')],
+              ['4.9', t('stat3')],
+            ].map(([n, l]) => (
+              <div key={l}>
+                <dt className="num font-display text-[2rem] leading-none text-ink"><bdi dir="ltr">{n}</bdi></dt>
+                <dd className="mt-2 text-[0.78rem] text-subtle">{l}</dd>
+              </div>
+            ))}
+          </dl>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 26 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.8, ease: EASE }}
-          className="box mx-auto w-full max-w-[360px] bg-inset/85 p-5 shadow-float backdrop-blur-md"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2, duration: 1.1, ease: EASE }}
+          className="mx-auto w-full max-w-[460px]"
         >
-          <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-soft text-green">
-              <Sparkles size={19} />
-            </div>
-            <div>
-              <b className="block text-body text-ink">{t('cardTitle')}</b>
-              <small className="text-subtle">{t('cardSub')}</small>
-            </div>
+          <div className="aspect-[4/5] overflow-hidden rounded-t-[999px] bg-raised">
+            <img
+              src="/images/hero-lux.jpg"
+              alt={nm(CONFIG.salonName)}
+              width={1200}
+              height={1500}
+              className="h-full w-full object-cover"
+            />
           </div>
-          <div className="mb-3 rounded-sm bg-green-soft px-3.5 py-2.5 text-small text-green">
-            {ns ? (
-              <>
-                {t('cardTitle')}: <b className="num">{fmtDate(ns.d)} — {ns.s.label}</b>
-              </>
-            ) : (
-              '…'
-            )}
-          </div>
-          <div className="flex justify-between py-1.5 text-small">
-            <b className="text-ink">{t('popular')}</b>
-          </div>
-          {pops.map((s) => (
-            <div key={s.id} className="flex justify-between border-b border-dashed border-line px-0.5 py-2 text-small last:border-none">
-              <span className="text-muted">{s.icon} {nm(s)}</span>
-              <b className="num text-ink">{fmtPrice(s.price)}</b>
+          <div className="relative mx-5 -mt-10 border border-line bg-surface p-6 md:mx-8">
+            <div className="mb-1 text-[0.72rem] text-accent">{t('cardTitle')} · {t('cardSub')}</div>
+            <div className="num mb-4 font-display text-[1.25rem] text-ink">
+              {ns ? `${fmtDate(ns.d)} — ${ns.s.label}` : '…'}
             </div>
-          ))}
+            <div className="mb-1 text-[0.78rem] text-subtle">{t('popular')}</div>
+            {pops.map((s) => (
+              <div key={s.id} className="flex justify-between gap-3 border-t border-line py-2 text-small">
+                <span className="text-muted">{nm(s)}</span>
+                <b className="num whitespace-nowrap text-ink">{fmtPrice(s.price)}</b>
+              </div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </header>

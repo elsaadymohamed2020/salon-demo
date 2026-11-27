@@ -1,5 +1,6 @@
 'use client';
 
+import { MessageCircle } from 'lucide-react';
 import { CONFIG } from '@/config/salon';
 import { useLang } from '@/context/LangContext';
 
@@ -12,9 +13,9 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="noopener"
       title="WhatsApp"
-      className="fixed bottom-5 end-5 z-[60] flex h-12 w-12 items-center justify-center rounded-full bg-green-em text-[1.3rem] text-white shadow-pop transition hover:bg-green"
+      className="fixed bottom-5 end-5 z-[60] flex h-12 w-12 items-center justify-center rounded-full bg-wa text-white shadow-float transition hover:opacity-90"
     >
-      💬
+      <MessageCircle size={22} aria-hidden />
     </a>
   );
 }

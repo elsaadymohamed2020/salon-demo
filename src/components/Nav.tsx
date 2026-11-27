@@ -17,29 +17,26 @@ export default function Nav() {
     { href: '#booking', label: t('navBooking') },
   ];
   return (
-    <nav className="sticky top-0 z-50 border-b border-line bg-inset/90 backdrop-blur-md">
-      <div className="wrap flex h-14 items-center justify-between">
-        <div className="flex items-center gap-2.5 font-semibold text-ink">
-          <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-green-em text-base font-bold text-white">
-            {CONFIG.brandMark}
-          </span>
-          <span>{nm(CONFIG.brandShort)}</span>
-        </div>
-        <div className="hidden gap-5 text-small text-muted md:flex">
+    <nav className="sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur-md">
+      <div className="wrap flex h-16 items-center justify-between">
+        <a href="#top" className="font-display text-[1.45rem] leading-none text-ink">
+          {nm(CONFIG.brandShort)}
+        </a>
+        <div className="hidden gap-9 text-[0.82rem] text-muted md:flex">
           {links.map((l) => (
             <a key={l.href} href={l.href} className="transition-colors hover:text-ink">
               {l.label}
             </a>
           ))}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <Button
-            variant="outline"
+            variant="ghost"
             size="icon"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Light mode' : 'Dark mode'}
           >
-            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+            {theme === 'dark' ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />}
           </Button>
           <Button variant="outline" size="sm" onClick={toggleLang}>
             {lang === 'ar' ? 'English' : 'عربي'}

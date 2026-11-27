@@ -2,70 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Tokens follow GitHub's Primer: neutral surfaces, hairline borders,
-   green for action and progress, blue for links and focus, amber and red for status only.
-   Same token system as biologist-platform. Dark is the default theme. */
+/* Quiet-luxury tokens: ivory and warm taupe, soft black type, champagne accent used sparingly.
+   Light (ivory) is the default theme; dark is a warm espresso variant, never cold grey. */
 @layer base {
   :root {
-    --canvas: 13 17 23;
-    --inset: 1 4 9;
-    --surface: 21 27 35;
-    --raised: 33 40 48;
-    --line: 47 55 66;
-    --line-strong: 61 68 77;
-    --ink: 240 246 252;
-    --muted: 158 167 179;
-    --subtle: 139 148 158;
-    --green: 63 185 80;
-    --green-em: 35 134 54;
-    --green-soft: 18 38 30;
-    --blue: 88 166 255;
-    --blue-em: 31 111 235;
-    --blue-soft: 18 29 47;
-    --amber: 210 153 34;
-    --amber-em: 158 106 3;
-    --amber-soft: 39 33 21;
-    --red: 255 123 114;
-    --red-em: 218 54 51;
-    --red-soft: 45 22 25;
-    --purple: 188 140 255;
-    --purple-em: 137 87 229;
-    --purple-soft: 33 24 54;
-    --teal: 57 197 207;
-    --teal-em: 27 124 131;
-    --teal-soft: 14 38 42;
-    color-scheme: dark;
+    --canvas: 250 246 239;
+    --inset: 243 237 227;
+    --surface: 255 253 249;
+    --raised: 238 231 219;
+    --line: 226 217 202;
+    --line-strong: 204 191 168;
+    --ink: 33 28 24;
+    --muted: 96 86 76;
+    --subtle: 116 105 94;
+    --accent: 134 102 52;
+    --accent-em: 33 28 24;
+    --accent-soft: 240 231 212;
+    --on-em: 250 246 239;
+    --amber: 134 102 52;
+    --amber-soft: 242 233 214;
+    --red: 176 52 44;
+    --wa: 31 138 76;
+    color-scheme: light;
   }
 
-  :root[data-theme='light'] {
-    --canvas: 246 248 250;
-    --inset: 255 255 255;
-    --surface: 255 255 255;
-    --raised: 239 242 245;
-    --line: 218 224 231;
-    --line-strong: 196 204 213;
-    --ink: 31 35 40;
-    --muted: 84 93 104;
-    --subtle: 96 105 116;
-    --green: 26 127 55;
-    --green-em: 31 136 61;
-    --green-soft: 218 251 225;
-    --blue: 9 105 218;
-    --blue-em: 9 105 218;
-    --blue-soft: 221 244 255;
-    --amber: 139 92 0;
-    --amber-em: 154 103 0;
-    --amber-soft: 255 248 197;
-    --red: 207 34 46;
-    --red-em: 207 34 46;
-    --red-soft: 255 235 233;
-    --purple: 121 73 209;
-    --purple-em: 130 80 223;
-    --purple-soft: 251 239 255;
-    --teal: 17 103 110;
-    --teal-em: 27 124 131;
-    --teal-soft: 218 247 249;
-    color-scheme: light;
+  :root[data-theme='dark'] {
+    --canvas: 23 19 16;
+    --inset: 18 15 12;
+    --surface: 32 27 23;
+    --raised: 42 36 30;
+    --line: 58 50 42;
+    --line-strong: 82 71 58;
+    --ink: 244 237 225;
+    --muted: 190 179 164;
+    --subtle: 163 152 137;
+    --accent: 214 182 124;
+    --accent-em: 226 205 160;
+    --accent-soft: 46 38 28;
+    --on-em: 28 23 18;
+    --amber: 214 182 124;
+    --amber-soft: 46 38 28;
+    --red: 238 130 118;
+    --wa: 37 150 84;
+    color-scheme: dark;
   }
 
   * { border-color: rgb(var(--line)); }
@@ -73,34 +52,32 @@
   body {
     background: rgb(var(--canvas));
     color: rgb(var(--ink));
-    font-size: 15px;
-    line-height: 1.65;
+    font-size: 16px;
+    line-height: 1.8;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 { font-weight: 600; line-height: 1.4; text-wrap: balance; }
+  h1, h2, h3, h4 { font-weight: 400; line-height: 1.35; text-wrap: balance; }
+  .font-display { font-family: var(--display), serif; }
+  .eyebrow { font-size: 0.78rem; font-weight: 500; color: rgb(var(--accent)); margin-bottom: 0.9rem; }
+  :root[lang='en'] .eyebrow { text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.72rem; }
   p { text-wrap: pretty; }
   button, input, select, textarea { font-family: inherit; }
-  b, strong { font-weight: 600; }
-  :focus-visible { outline: 2px solid rgb(var(--blue)); outline-offset: 2px; border-radius: 6px; }
-  ::selection { background: rgb(var(--blue-em) / 0.45); }
+  b, strong { font-weight: 500; }
+  :root { --display: var(--font-amiri); }
+  :root[lang='en'] { --display: var(--font-cormorant); }
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: rgb(var(--accent) / 0.3); }
 }
 
 @layer components {
   .num { font-variant-numeric: tabular-nums; }
   .wrap { @apply mx-auto w-full max-w-site px-4 sm:px-6; }
-  .box { @apply rounded-card border border-line bg-surface; }
-  .field { @apply h-11 w-full rounded-btn border border-line-strong bg-canvas px-3 text-[15px] text-ink outline-none transition-[border-color,box-shadow]; }
-  .field:focus { border-color: rgb(var(--blue)); box-shadow: 0 0 0 3px rgb(var(--blue) / 0.25); }
+  .box { @apply border border-line bg-surface; }
+  .field { @apply h-12 w-full rounded-btn border border-line-strong bg-canvas px-3 text-[15px] text-ink outline-none transition-[border-color,box-shadow]; }
+  .field:focus { border-color: rgb(var(--accent)); box-shadow: 0 0 0 3px rgb(var(--accent) / 0.25); }
   .field::placeholder { color: rgb(var(--subtle)); }
 }
 
-/* Soft light behind the page top, dark theme only */
-.glow {
-  background:
-    radial-gradient(680px 340px at 72% -60px, rgb(46 160 67 / 0.16), transparent 70%),
-    radial-gradient(560px 300px at 18% -80px, rgb(31 111 235 / 0.13), transparent 70%);
-}
-:root[data-theme='light'] .glow { background: none; }
 
 /* WhatsApp chat mock (kept brand-authentic in both themes) */
 .wa-body-bg {
@@ -166,22 +143,6 @@
 .slim-scroll::-webkit-scrollbar-track { background: transparent; }
 
 /* ==================== Motion & imagery ==================== */
-.hero-media {
-  position: absolute;
-  inset: 0;
-  background: url('/images/hero.jpg') center 30% / cover no-repeat;
-  animation: heroZoom 1.8s ease-out both;
-}
-.hero-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgb(var(--canvas) / 0.72),
-    rgb(var(--canvas) / 0.88) 55%,
-    rgb(var(--canvas))
-  );
-}
 .hero-anim {
   opacity: 0;
   animation: heroIn 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;

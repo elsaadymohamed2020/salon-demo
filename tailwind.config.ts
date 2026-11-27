@@ -1,7 +1,6 @@
 import type { Config } from 'tailwindcss';
 
-/* Design tokens follow GitHub's Primer (same system as biologist-platform):
-   neutral surfaces, hairline borders, green for action, blue for links, amber/red for status. */
+/* Quiet-luxury tokens: ivory + warm taupe, soft-black type, champagne accent, hairline rules. */
 const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 const tone = (name: string) => ({ DEFAULT: v(name), em: v(`${name}-em`), soft: v(`${name}-soft`) });
 
@@ -10,7 +9,8 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-vazir)', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        sans: ['var(--font-tajawal)', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        display: ['var(--display)', 'serif'],
       },
       colors: {
         canvas: v('canvas'),
@@ -21,12 +21,11 @@ const config: Config = {
         muted: v('muted'),
         subtle: v('subtle'),
         line: { DEFAULT: v('line'), strong: v('line-strong') },
-        green: tone('green'),
-        blue: tone('blue'),
-        amber: tone('amber'),
-        red: tone('red'),
-        purple: tone('purple'),
-        teal: tone('teal'),
+        accent: tone('accent'),
+        amber: { DEFAULT: v('amber'), soft: v('amber-soft') },
+        red: { DEFAULT: v('red') },
+        wa: v('wa'),
+        'on-em': v('on-em'),
       },
       /* Type scale: display > h1 > h2 > h3 > h4 > body > small > caption */
       fontSize: {
@@ -39,16 +38,15 @@ const config: Config = {
         h1: ['2.25rem', '2.75rem'],
       },
       /* Radius scale: 6 / 10 / 14 / 20, aliased for existing components */
-      borderRadius: { sm: '6px', md: '10px', lg: '14px', xl: '20px', btn: '6px', card: '14px' },
-      /* Three shadow levels: card < pop < float */
+      /* Radius scale: almost square; arches only for portraits */
+      borderRadius: { sm: '2px', md: '4px', lg: '6px', xl: '8px', btn: '999px', card: '4px' },
       boxShadow: {
-        card: '0 1px 2px rgb(1 4 9 / 0.3)',
-        pop: '0 0 0 1px rgb(var(--line-strong) / 0.7), 0 16px 48px -12px rgb(1 4 9 / 0.55)',
-        float: '0 24px 64px -16px rgb(1 4 9 / 0.6)',
-        glow: '0 8px 28px rgb(var(--green-em) / 0.42)',
+        card: 'none',
+        pop: '0 1px 0 rgb(var(--line))',
+        float: '0 24px 60px -30px rgb(33 28 24 / 0.35)',
       },
       transitionTimingFunction: { out: 'cubic-bezier(0.16, 1, 0.3, 1)' },
-      maxWidth: { site: '1120px' },
+      maxWidth: { site: '1200px' },
     },
   },
   plugins: [],

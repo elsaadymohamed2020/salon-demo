@@ -1,44 +1,42 @@
 'use client';
 
 import { useLang } from '@/context/LangContext';
+import SectionHead from '@/components/SectionHead';
 import BlurFade from '@/components/magic/blur-fade';
 
 export default function About() {
   const { t } = useLang();
   return (
-    <section id="about" className="py-20">
-      <div className="wrap grid items-center gap-10 md:grid-cols-2">
+    <section id="about" className="py-16 md:py-32">
+      <div className="wrap grid items-center gap-12 md:grid-cols-2 md:gap-24">
         <BlurFade>
-          <div className="relative overflow-hidden rounded-lg border border-line shadow-card">
+          <div className="aspect-[4/5] overflow-hidden bg-raised">
             <img
-              src="/images/about.jpg"
+              src="/images/about-lux.jpg"
               alt={t('aboutTitle')}
               width={1200}
-              height={800}
+              height={1500}
               loading="lazy"
               className="h-full w-full object-cover"
             />
-            <div className="absolute bottom-3 start-3 rounded-sm border border-line bg-inset/85 px-4 py-2 backdrop-blur-sm">
-              <b className="num text-h4 font-semibold text-green">4.9★</b>
-              <span className="ms-2 text-caption text-muted">{t('stat3')}</span>
-            </div>
+          </div>
+          <div className="mt-4 flex items-baseline gap-3 text-muted">
+            <b className="num font-display text-[1.6rem] font-normal text-ink">4.9</b>
+            <span className="text-[0.82rem]">{t('stat3')}</span>
           </div>
         </BlurFade>
-        <BlurFade delay={0.12}>
-          <div className="mb-1.5 text-small font-semibold text-green">{t('aboutEyebrow')}</div>
-          <h2 className="mb-3 text-[clamp(1.4rem,3.4vw,1.9rem)] font-bold text-ink">{t('aboutTitle')}</h2>
-          <p className="mb-6 max-w-[52ch] text-muted">{t('aboutText')}</p>
-          <ul className="grid gap-2.5 sm:grid-cols-2">
-            {t('aboutPoints').map((p) => (
-              <li key={p} className="flex items-start gap-2 text-body text-ink">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-soft text-[0.7rem] font-bold text-green">
-                  ✓
-                </span>
-                {p}
-              </li>
-            ))}
-          </ul>
-        </BlurFade>
+        <div>
+          <SectionHead align="start" eyebrow={t('aboutEyebrow')} title={t('aboutTitle')} sub={t('aboutText')} />
+          <BlurFade delay={0.12}>
+            <ul className="mt-10 border-t border-line">
+              {t('aboutPoints').map((p) => (
+                <li key={p} className="border-b border-line py-4 text-body text-ink">
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </BlurFade>
+        </div>
       </div>
     </section>
   );

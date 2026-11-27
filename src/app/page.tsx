@@ -2,7 +2,6 @@ import { ThemeProvider } from '@/context/ThemeContext';
 import { LangProvider } from '@/context/LangContext';
 import { BookingProvider } from '@/context/BookingContext';
 import Providers from '@/components/providers';
-import ScrollProgress from '@/components/magic/scroll-progress';
 import DemoBar from '@/components/DemoBar';
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
@@ -24,7 +23,6 @@ export default function Home() {
       <LangProvider>
         <BookingProvider>
           <Providers>
-            <ScrollProgress />
             <DemoBar />
             <Nav />
             <main>

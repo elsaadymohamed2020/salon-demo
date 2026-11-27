@@ -2,14 +2,14 @@
 
 import { useLang } from '@/context/LangContext';
 
-/** Slim top strip marking this as a demo build, same signature as the biologist platform. */
+/** Slim top strip marking this as a demo build. */
 export default function DemoBar() {
   const { t } = useLang();
   return (
-    <div className="border-b border-line bg-inset">
-      <div className="wrap flex h-9 items-center gap-2 text-xs">
-        <span className="whitespace-nowrap font-semibold text-amber">{t('demoBadge')}</span>
-        <span className="hidden text-subtle sm:inline">— {t('demoNote')}</span>
+    <div className="bg-accent-em text-on-em">
+      <div className="wrap flex min-h-9 items-center justify-center gap-2 py-1 text-[0.72rem]">
+        <span className="whitespace-nowrap font-medium">{t('demoBadge')}</span>
+        <span className="hidden opacity-70 sm:inline">— {t('demoNote')}</span>
       </div>
     </div>
   );

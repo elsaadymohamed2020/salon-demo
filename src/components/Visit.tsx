@@ -3,6 +3,7 @@
 import { CONFIG } from '@/config/salon';
 import { useLang } from '@/context/LangContext';
 import { Clock, MapPin, MessageCircle } from 'lucide-react';
+import SectionHead from '@/components/SectionHead';
 import BlurFade from '@/components/magic/blur-fade';
 
 export default function Visit() {
@@ -14,34 +15,28 @@ export default function Visit() {
     { icon: MessageCircle, title: t('visitWaTitle'), text: t('visitWaText') },
   ];
   return (
-    <section id="visit" className="py-20">
+    <section id="visit" className="bg-inset pb-14 pt-16 md:pb-20 md:pt-28">
       <div className="wrap">
-        <BlurFade className="mb-9 text-center">
-          <div className="mb-1.5 text-small font-semibold text-green">{t('visitEyebrow')}</div>
-          <h2 className="text-[clamp(1.4rem,3.4vw,1.9rem)] font-bold text-ink">{t('visitTitle')}</h2>
-          <p className="mx-auto mt-2 max-w-[52ch] text-muted">{t('visitSub')}</p>
-        </BlurFade>
-        <div className="grid gap-3.5 sm:grid-cols-3">
+        <SectionHead eyebrow={t('visitEyebrow')} title={t('visitTitle')} sub={t('visitSub')} className="mb-12 md:mb-16" />
+        <div className="grid gap-10 md:grid-cols-3 md:gap-12">
           {cards.map((c, i) => (
-            <BlurFade key={c.title} delay={i * 0.09} className="h-full">
-              <div className="box h-full p-5 text-center shadow-card transition-shadow hover:shadow-pop">
-                <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-sm bg-green-soft text-green">
-                  <c.icon size={20} />
-                </div>
-                <b className="mb-1 block text-h4 text-ink">{c.title}</b>
-                <p className="text-small text-muted">{c.text}</p>
+            <BlurFade key={c.title} delay={i * 0.08} className="h-full">
+              <div className="text-center">
+                <c.icon size={22} strokeWidth={1.25} className="mx-auto mb-4 text-accent" aria-hidden />
+                <b className="mb-2 block font-display text-[1.3rem] font-normal text-ink">{c.title}</b>
+                <p className="mx-auto max-w-[34ch] text-[0.92rem] leading-[1.9] text-muted">{c.text}</p>
               </div>
             </BlurFade>
           ))}
         </div>
-        <BlurFade delay={0.2} className="mt-6 text-center">
+        <BlurFade delay={0.2} className="mt-12 text-center">
           <a
             href={waUrl}
             target="_blank"
             rel="noopener"
-            className="inline-flex h-11 items-center gap-2 rounded-sm border border-line-strong bg-surface px-6 text-body font-semibold text-ink transition-all hover:-translate-y-0.5 hover:bg-raised"
+            className="inline-flex h-12 items-center gap-2 rounded-btn border border-line-strong px-8 text-body text-ink transition-colors hover:border-ink"
           >
-            <MessageCircle size={16} /> {t('ctaWa')} — <span className="num" dir="ltr">{nm(CONFIG.city)}</span>
+            <MessageCircle size={16} strokeWidth={1.5} /> {t('ctaWa')} — <span className="num" dir="ltr">{nm(CONFIG.city)}</span>
           </a>
         </BlurFade>
       </div>

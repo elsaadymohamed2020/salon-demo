@@ -9,11 +9,11 @@ type ThemeCtx = { theme: Theme; toggleTheme: () => void };
 const Ctx = createContext<ThemeCtx | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark');
+  const [theme, setTheme] = useState<Theme>('light');
 
   // The inline script in layout.tsx already applied the saved theme; sync state with it.
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+    setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
   }, []);
 
   const toggleTheme = useCallback(() => {
