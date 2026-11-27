@@ -11,7 +11,7 @@ const hh = (h: number) => `${String(h).padStart(2, '0')}:00`;
 export default function Footer() {
   const { t, nm } = useLang();
   const n = CONFIG.whatsappNumber;
-  const phone = `+${n.slice(0, 2)} ${n.slice(2, 5)} ${n.slice(5, 8)} ${n.slice(8)}`;
+  const phone = `0${n.slice(2)}`; // local format, e.g. 01020263297
   const links = [
     { id: 'services', label: t('navServices') },
     { id: 'about', label: t('navAbout') },
