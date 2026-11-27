@@ -50,12 +50,14 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     [service, dates, dateIdx]
   );
 
-  const chooseService = useCallback((id: number, scroll = false) => {
+  /* From the booking panel: just select. From anywhere else on the page (menu, team):
+     select, skip straight to picking a time, and scroll the booking panel into view. */
+  const chooseService = useCallback((id: number, fromOutside = false) => {
     setServiceId(id);
     setSlot(null);
     setConfirmed(null);
-    if (scroll) {
-      setStep(1);
+    if (fromOutside) {
+      setStep(2);
       document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
     }
   }, []);

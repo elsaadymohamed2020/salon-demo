@@ -10,11 +10,17 @@ export type Dict = {
   navBooking: string;
   navBot: string;
   navTeam: string;
+  navAbout: string;
+  navVisit: string;
+  menu: string;
+  close: string;
   eyebrow: string;
   heroTitle1: string;
   heroTitleEm: string;
   heroTitle2: string;
   lead: string;
+  heroBadge: string;
+  scroll: string;
   ctaBook: string;
   ctaWa: string;
   stat1: string;
@@ -22,30 +28,44 @@ export type Dict = {
   stat3: string;
   cardTitle: string;
   cardSub: string;
-  popular: string;
+  marquee: string[];
   svcEyebrow: string;
   svcTitle: string;
+  svcEm: string;
   svcSub: string;
+  bookThis: string;
   all: string;
   min: string;
   galEyebrow: string;
   galTitle: string;
+  galEm: string;
   galSub: string;
   gal: { ar: string; en: string }[];
+  view: string;
+  prev: string;
   aboutEyebrow: string;
   aboutTitle: string;
+  aboutEm: string;
   aboutText: string;
   aboutPoints: string[];
+  founderName: string;
+  founderRole: string;
+  yearsCraft: string;
   teamEyebrow: string;
   teamTitle: string;
+  teamEm: string;
   teamSub: string;
+  teamBook: string;
   team: { name: string; role: string; exp: string }[];
   revEyebrow: string;
   revTitle: string;
+  revEm: string;
   revSub: string;
+  basedOn: string;
   reviews: Review[];
   visitEyebrow: string;
   visitTitle: string;
+  visitEm: string;
   visitSub: string;
   hoursTitle: string;
   hoursLine: string;
@@ -53,7 +73,15 @@ export type Dict = {
   locText: string;
   visitWaTitle: string;
   visitWaText: string;
+  openNow: string;
+  closedNow: string;
+  closesAt: string;
+  opensAt: string;
+  closed: string;
+  getPin: string;
+  bookEyebrow: string;
   bookTitle: string;
+  bookEm: string;
   bookSub: string;
   step1: string;
   step2: string;
@@ -62,6 +90,10 @@ export type Dict = {
   pickServiceHint: string;
   pickDate: string;
   pickTime: string;
+  morning: string;
+  afternoon: string;
+  evening: string;
+  noSlots: string;
   yourData: string;
   nameLabel: string;
   namePh: string;
@@ -73,16 +105,26 @@ export type Dict = {
   back: string;
   confirmBtn: string;
   summary: string;
+  yourBooking: string;
+  notChosen: string;
   svc: string;
   dt: string;
+  dateLbl: string;
+  timeLbl: string;
+  duration: string;
   price: string;
+  total: string;
+  secure: string;
   doneTitle: string;
   doneText: string;
   sendWa: string;
+  addCal: string;
   newBooking: string;
   botEyebrow: string;
   botTitle: string;
+  botEm: string;
   botSub: string;
+  tryHint: string;
   waStatus: string;
   q1: string;
   q2: string;
@@ -100,22 +142,33 @@ export type Dict = {
   bookedMsg: string;
   demoNote: string;
   creditPre: string;
+  footTag: string;
+  explore: string;
+  contact: string;
+  backTop: string;
+  rights: string;
 };
 
 export const T: Record<Lang, Dict> = {
   ar: {
     demoBadge: 'نموذج تجريبي',
-    navServices: 'الخدمات والأسعار',
+    navServices: 'الخدمات',
     navGallery: 'شغلنا',
-    navReviews: 'آراء العميلات',
+    navReviews: 'الآراء',
     navBooking: 'احجزي موعدك',
     navBot: 'بوت الواتساب',
     navTeam: 'فريقنا',
-    eyebrow: '✨ حجز أونلاين بدون تليفونات',
+    navAbout: 'حكايتنا',
+    navVisit: 'زورينا',
+    menu: 'القائمة',
+    close: 'إغلاق',
+    eyebrow: 'دار تجميل · الشرقية',
     heroTitle1: 'جمالك يستاهل',
-    heroTitleEm: 'موعد مظبوط',
-    heroTitle2: 'من غير ما تستني رد',
+    heroTitleEm: 'تجربة استثنائية',
+    heroTitle2: 'تحجزيها في دقيقة',
     lead: 'اختاري الخدمة، شوفي المواعيد الفاضية، واحجزي في دقيقة. يجيلك تأكيد فوري على واتساب وتذكير قبل ميعادك.',
+    heroBadge: 'احجزي أونلاين ✦ رد فوري ✦ أمل الغالية ✦ احجزي أونلاين ✦ رد فوري ✦ أمل الغالية ✦ ',
+    scroll: 'اكتشفي',
     ctaBook: 'احجزي موعدك',
     ctaWa: 'كلمينا واتساب',
     stat1: 'سنين خبرة',
@@ -123,14 +176,17 @@ export const T: Record<Lang, Dict> = {
     stat3: 'تقييم العميلات',
     cardTitle: 'أقرب ميعاد فاضي',
     cardSub: 'بيتجدد لحظيًا',
-    popular: 'الأكثر طلبًا',
+    marquee: ['قص وتصفيف', 'صبغات', 'بروتين وكيراتين', 'عناية بالبشرة', 'مكياج سواريه', 'مكياج عرايس', 'مانيكير وباديكير', 'باقات العرايس'],
     svcEyebrow: 'قائمة الخدمات',
-    svcTitle: 'كل اللي محتاجاه في مكان واحد',
-    svcSub: 'أسعار واضحة من غير مفاجآت. اضغطي على أي خدمة عشان تبدأي الحجز.',
+    svcTitle: 'كل اللي محتاجاه',
+    svcEm: 'في مكان واحد',
+    svcSub: 'أسعار واضحة من غير مفاجآت. اضغطي على أي خدمة وابدأي الحجز على طول.',
+    bookThis: 'احجزي الخدمة',
     all: 'الكل',
     min: 'دقيقة',
     galEyebrow: 'أجواء الصالون',
-    galTitle: 'شوفي شغلنا عن قرب',
+    galTitle: 'شوفي شغلنا',
+    galEm: 'عن قرب',
     galSub: 'لمسة من كل قسم: شعر، بشرة، مكياج، أظافر، وباقات العرايس.',
     gal: [
       { ar: 'سيشوار وتصفيف', en: 'Blowout & styling' },
@@ -142,8 +198,11 @@ export const T: Record<Lang, Dict> = {
       { ar: 'عناية واسترخاء', en: 'Care & relaxation' },
       { ar: 'باقات العرايس', en: 'Bridal packages' },
     ],
+    view: 'عرض',
+    prev: 'السابق',
     aboutEyebrow: 'حكايتنا',
-    aboutTitle: 'مكان تحسي فيه إنك الأولوية',
+    aboutTitle: 'مكان تحسي فيه',
+    aboutEm: 'إنك الأولوية',
     aboutText:
       'من أول ما تدخلي، هدفنا إنك تخرجي أحلى وأهدى. فريق متخصص، خامات أصلية، واهتمام بأدق التفاصيل — عشان كده عميلاتنا بيرجعوا تاني.',
     aboutPoints: [
@@ -152,9 +211,14 @@ export const T: Record<Lang, Dict> = {
       'كوافيرات متخصصات لكل خدمة',
       'ميعادك مظبوط — من غير انتظار',
     ],
+    founderName: 'أمل',
+    founderRole: 'مؤسسة الصالون',
+    yearsCraft: 'سنين من الخبرة',
     teamEyebrow: 'فريقنا',
-    teamTitle: 'الأيدي اللي بتصنع الجمال',
+    teamTitle: 'الأيدي اللي',
+    teamEm: 'بتصنع الجمال',
     teamSub: 'كل وحدة في الفريق متخصصة في مجالها — عشان كل خدمة تطلع بأعلى مستوى.',
+    teamBook: 'احجزي معاها',
     team: [
       { name: 'سارة محمود', role: 'مصففة شعر', exp: 'خبرة ١٢ سنة' },
       { name: 'مريم عبدالله', role: 'خبيرة مكياج', exp: 'خبرة ٩ سنين' },
@@ -162,8 +226,10 @@ export const T: Record<Lang, Dict> = {
       { name: 'نورهان علي', role: 'فنية أظافر', exp: 'خبرة ٦ سنين' },
     ],
     revEyebrow: 'كلام عميلاتنا',
-    revTitle: 'تقييم 4.9 من أكتر من ٢٬٤٠٠ عميلة',
+    revTitle: 'تجارب',
+    revEm: 'بنفتخر بيها',
     revSub: 'آراء من عميلات جربوا الحجز أونلاين والخدمة في الصالون.',
+    basedOn: 'متوسط تقييم أكتر من ٢٬٤٠٠ عميلة',
     reviews: [
       { name: 'سارة م.', text: 'أول مرة أحجز ميعاد من غير ولا مكالمة! اخترت الميعاد واتأكد على طول.' },
       { name: 'مريم أ.', text: 'المكان نضيف والستاف محترم جدًا، وميعادي بدأ في وقته بالظبط.' },
@@ -173,7 +239,8 @@ export const T: Record<Lang, Dict> = {
       { name: 'أمنية خ.', text: 'التذكير قبل الميعاد بيوم أحسن حاجة، عمري ما نسيت ميعاد تاني.' },
     ],
     visitEyebrow: 'مواعيدنا ومكاننا',
-    visitTitle: 'تشرفينا في أي وقت',
+    visitTitle: 'تشرفينا',
+    visitEm: 'في أي وقت',
     visitSub: 'الصالون مفتوح كل يوم. احجزي أونلاين أو كلمينا واتساب.',
     hoursTitle: 'مواعيد العمل',
     hoursLine: 'يوميًا من ١١ صباحًا لـ ٩ مساءً',
@@ -181,7 +248,15 @@ export const T: Record<Lang, Dict> = {
     locText: 'الشرقية، مصر. اللوكيشن بالتفصيل بيوصلك على واتساب أول ما تأكدي حجزك.',
     visitWaTitle: 'عندك سؤال؟',
     visitWaText: 'البوت بيرد عليكي في ثواني على واتساب، في أي وقت.',
-    bookTitle: 'احجزي في ٣ خطوات',
+    openNow: 'مفتوح دلوقتي',
+    closedNow: 'مقفول دلوقتي',
+    closesAt: 'بيقفل الساعة',
+    opensAt: 'بيفتح الساعة',
+    closed: 'مقفول',
+    getPin: 'ابعتيلنا ونبعتلك اللوكيشن',
+    bookEyebrow: 'الحجز أونلاين',
+    bookTitle: 'احجزي في',
+    bookEm: '٣ خطوات',
     bookSub: 'ديمو شغال: جربي الحجز بنفسك زي ما عميلاتك هيجربوا بالظبط.',
     step1: 'الخدمة',
     step2: 'الموعد',
@@ -190,6 +265,10 @@ export const T: Record<Lang, Dict> = {
     pickServiceHint: 'كل خدمة بسعرها ومدتها',
     pickDate: 'اختاري اليوم',
     pickTime: 'اختاري الساعة',
+    morning: 'الصبح',
+    afternoon: 'بعد الضهر',
+    evening: 'بالليل',
+    noSlots: 'اليوم ده كله محجوز — جربي يوم تاني',
     yourData: 'بياناتك',
     nameLabel: 'الاسم',
     namePh: 'مثال: مريم أحمد',
@@ -200,17 +279,27 @@ export const T: Record<Lang, Dict> = {
     next: 'التالي',
     back: 'رجوع',
     confirmBtn: 'أكدي الحجز',
-    summary: 'ملخص الحجز',
+    summary: 'راجعي حجزك واكتبي بياناتك',
+    yourBooking: 'حجزك',
+    notChosen: 'اختاري خدمة',
     svc: 'الخدمة',
     dt: 'الموعد',
+    dateLbl: 'اليوم',
+    timeLbl: 'الساعة',
+    duration: 'المدة',
     price: 'السعر',
-    doneTitle: 'تم الحجز بنجاح 🎉',
+    total: 'الإجمالي',
+    secure: 'تأكيد فوري على واتساب',
+    doneTitle: 'تم الحجز بنجاح',
     doneText: 'في النسخة الحقيقية يوصلك تأكيد فوري على واتساب، وتذكير قبل الميعاد بيوم.',
     sendWa: 'ابعتي التأكيد على واتساب',
+    addCal: 'أضيفي للتقويم',
     newBooking: 'حجز جديد',
     botEyebrow: 'الرد الآلي',
-    botTitle: 'بوت واتساب يرد على عميلاتك ٢٤ ساعة',
-    botSub: 'جربي بنفسك: اضغطي على أي سؤال تحت وشوفي البوت بيرد إزاي — من قائمة أسعارك الحقيقية.',
+    botTitle: 'بوت واتساب يرد على عميلاتك',
+    botEm: '٢٤ ساعة',
+    botSub: 'جربي بنفسك: اضغطي على أي سؤال وشوفي البوت بيرد إزاي — من قائمة أسعارك الحقيقية.',
+    tryHint: 'جربي: اضغطي على سؤال',
     waStatus: 'متصل الآن',
     q1: 'الأسعار 💰',
     q2: 'فاضي امتى؟ 📅',
@@ -239,35 +328,49 @@ export const T: Record<Lang, Dict> = {
     bookedMsg: 'حجز جديد من الصفحة:\n',
     demoNote: 'ديمو — المواعيد والأسعار أمثلة قابلة للتعديل حسب المحل',
     creditPre: 'صفحة تجريبية من تطوير',
+    footTag: 'دار تجميل بتهتم بأدق التفاصيل — من أول ضغطة حجز لحد آخر لمسة.',
+    explore: 'استكشفي',
+    contact: 'تواصلي معانا',
+    backTop: 'لفوق',
+    rights: 'كل الحقوق محفوظة',
   },
   en: {
     demoBadge: 'Demo build',
-    navServices: 'Services & Prices',
-    navGallery: 'Our work',
+    navServices: 'Services',
+    navGallery: 'Lookbook',
     navReviews: 'Reviews',
     navBooking: 'Book now',
     navBot: 'WhatsApp Bot',
-    navTeam: 'Our team',
-    eyebrow: '✨ Online booking, no phone calls',
-    heroTitle1: 'Your beauty deserves a',
-    heroTitleEm: 'perfect slot',
-    heroTitle2: 'without waiting for a reply',
+    navTeam: 'Team',
+    navAbout: 'Story',
+    navVisit: 'Visit',
+    menu: 'Menu',
+    close: 'Close',
+    eyebrow: 'Maison de beauté · Sharqia',
+    heroTitle1: 'Your beauty deserves',
+    heroTitleEm: 'an exceptional ritual',
+    heroTitle2: 'booked in a minute',
     lead: 'Pick a service, see open slots, and book in one minute. Instant WhatsApp confirmation and a reminder before your appointment.',
+    heroBadge: 'BOOK ONLINE ✦ INSTANT REPLY ✦ AMAL EL-GHALIA ✦ ',
+    scroll: 'Scroll',
     ctaBook: 'Book your appointment',
     ctaWa: 'WhatsApp us',
-    stat1: 'Years of experience',
+    stat1: 'Years of craft',
     stat2: 'Happy clients',
     stat3: 'Client rating',
     cardTitle: 'Next open slot',
     cardSub: 'Updates live',
-    popular: 'Most popular',
-    svcEyebrow: 'Service Menu',
-    svcTitle: 'Everything you need in one place',
-    svcSub: 'Clear prices, no surprises. Tap any service to start booking.',
+    marquee: ['Cut & styling', 'Colour', 'Keratin rituals', 'Skin care', 'Evening makeup', 'Bridal makeup', 'Manicure & pedicure', 'Bridal packages'],
+    svcEyebrow: 'The menu',
+    svcTitle: 'Everything you need,',
+    svcEm: 'under one roof',
+    svcSub: 'Clear prices, no surprises. Tap any service to start booking it instantly.',
+    bookThis: 'Book this',
     all: 'All',
     min: 'min',
-    galEyebrow: 'Inside the salon',
-    galTitle: 'See our work up close',
+    galEyebrow: 'The lookbook',
+    galTitle: 'See our work',
+    galEm: 'up close',
     galSub: 'A taste of every corner: hair, skin, makeup, nails, and bridal packages.',
     gal: [
       { ar: 'سيشوار وتصفيف', en: 'Blowout & styling' },
@@ -279,8 +382,11 @@ export const T: Record<Lang, Dict> = {
       { ar: 'عناية واسترخاء', en: 'Care & relaxation' },
       { ar: 'باقات العرايس', en: 'Bridal packages' },
     ],
+    view: 'View',
+    prev: 'Previous',
     aboutEyebrow: 'Our story',
-    aboutTitle: 'A place where you come first',
+    aboutTitle: 'A place where',
+    aboutEm: 'you come first',
     aboutText:
       'From the moment you walk in, our goal is that you leave more beautiful and more relaxed. A specialized team, genuine products, and care for the smallest details — that is why our clients keep coming back.',
     aboutPoints: [
@@ -289,9 +395,14 @@ export const T: Record<Lang, Dict> = {
       'A specialist for every service',
       'Your slot is exact — no waiting around',
     ],
+    founderName: 'Amal',
+    founderRole: 'Founder',
+    yearsCraft: 'years of craft',
     teamEyebrow: 'Our team',
-    teamTitle: 'The hands behind the beauty',
+    teamTitle: 'The hands',
+    teamEm: 'behind the beauty',
     teamSub: 'Every member of the team is a specialist in her field, so every service comes out at its best.',
+    teamBook: 'Book with her',
     team: [
       { name: 'Sara Mahmoud', role: 'Hair stylist', exp: '12 years experience' },
       { name: 'Mariam Abdallah', role: 'Makeup artist', exp: '9 years experience' },
@@ -299,8 +410,10 @@ export const T: Record<Lang, Dict> = {
       { name: 'Nourhan Ali', role: 'Nail technician', exp: '6 years experience' },
     ],
     revEyebrow: 'Client love',
-    revTitle: '4.9 rated by 2,400+ clients',
+    revTitle: 'Kind words from',
+    revEm: 'our clients',
     revSub: 'From clients who booked online and visited the salon.',
+    basedOn: 'Average from 2,400+ client reviews',
     reviews: [
       { name: 'Sara M.', text: 'First time I book without a single phone call! Picked my slot and got confirmed instantly.' },
       { name: 'Mariam A.', text: 'Spotless place, respectful staff, and my appointment started exactly on time.' },
@@ -310,7 +423,8 @@ export const T: Record<Lang, Dict> = {
       { name: 'Amnia K.', text: 'The day-before reminder is the best part. I never miss an appointment anymore.' },
     ],
     visitEyebrow: 'Hours & location',
-    visitTitle: 'Walk in anytime',
+    visitTitle: 'Walk in',
+    visitEm: 'anytime',
     visitSub: 'The salon is open every day. Book online or message us on WhatsApp.',
     hoursTitle: 'Opening hours',
     hoursLine: 'Daily, 11 AM to 9 PM',
@@ -318,7 +432,15 @@ export const T: Record<Lang, Dict> = {
     locText: 'Sharqia, Egypt. The exact pin is sent on WhatsApp once you confirm your booking.',
     visitWaTitle: 'Have a question?',
     visitWaText: 'The bot answers on WhatsApp in seconds, anytime.',
-    bookTitle: 'Book in 3 steps',
+    openNow: 'Open now',
+    closedNow: 'Closed now',
+    closesAt: 'Closes at',
+    opensAt: 'Opens at',
+    closed: 'Closed',
+    getPin: 'Get the exact pin on WhatsApp',
+    bookEyebrow: 'Reserve online',
+    bookTitle: 'Book in',
+    bookEm: 'three steps',
     bookSub: 'A working demo: try the booking flow exactly like your clients would.',
     step1: 'Service',
     step2: 'Time',
@@ -327,6 +449,10 @@ export const T: Record<Lang, Dict> = {
     pickServiceHint: 'Every service with its price and duration',
     pickDate: 'Choose a day',
     pickTime: 'Choose a time',
+    morning: 'Morning',
+    afternoon: 'Afternoon',
+    evening: 'Evening',
+    noSlots: 'Fully booked that day — try another one',
     yourData: 'Your details',
     nameLabel: 'Name',
     namePh: 'e.g. Mariam Ahmed',
@@ -337,17 +463,27 @@ export const T: Record<Lang, Dict> = {
     next: 'Next',
     back: 'Back',
     confirmBtn: 'Confirm booking',
-    summary: 'Booking summary',
+    summary: 'Review your booking and add your details',
+    yourBooking: 'Your reservation',
+    notChosen: 'Choose a service',
     svc: 'Service',
     dt: 'Appointment',
+    dateLbl: 'Date',
+    timeLbl: 'Time',
+    duration: 'Duration',
     price: 'Price',
-    doneTitle: 'Booked successfully 🎉',
+    total: 'Total',
+    secure: 'Instant WhatsApp confirmation',
+    doneTitle: 'You’re booked',
     doneText: 'In the live version, an instant WhatsApp confirmation arrives, plus a reminder one day before.',
     sendWa: 'Send confirmation on WhatsApp',
+    addCal: 'Add to calendar',
     newBooking: 'New booking',
     botEyebrow: 'Auto-replies',
-    botTitle: 'A WhatsApp bot that answers 24/7',
-    botSub: 'Try it: tap any question below and watch the bot answer — from your real price list.',
+    botTitle: 'A WhatsApp bot that answers',
+    botEm: '24/7',
+    botSub: 'Try it: tap any question and watch the bot answer — from your real price list.',
+    tryHint: 'Try it: tap a question',
     waStatus: 'online',
     q1: 'Prices 💰',
     q2: 'Any openings? 📅',
@@ -376,5 +512,10 @@ export const T: Record<Lang, Dict> = {
     bookedMsg: 'New booking from the page:\n',
     demoNote: 'Demo — slots and prices are examples, editable per salon',
     creditPre: 'Demo page built by',
+    footTag: 'A beauty house devoted to the details — from the first tap to the final touch.',
+    explore: 'Explore',
+    contact: 'Contact',
+    backTop: 'Back to top',
+    rights: 'All rights reserved',
   },
 };

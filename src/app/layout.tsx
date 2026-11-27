@@ -16,7 +16,7 @@ const amiri = Amiri({
 });
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['300', '400', '500', '600'],
   style: ['normal', 'italic'],
   variable: '--font-cormorant',
   display: 'swap',
@@ -31,17 +31,24 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#faf6ef',
+  themeColor: '#0d0b09',
 };
 
-/* Saved theme before first paint. Ivory (light) is the default. */
-const themeInit = `try{if(localStorage.getItem('salon_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}`;
+/* Before first paint: apply the saved theme (espresso is the default) and skip the intro
+   curtain if it already played this session. */
+const bootScript = `try{var d=document.documentElement;d.dataset.theme=localStorage.getItem('salon_theme_v2')==='light'?'light':'dark';if(sessionStorage.getItem('salon_intro'))d.dataset.intro='seen'}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" data-theme="light" className={`${tajawal.variable} ${amiri.variable} ${cormorant.variable}`}>
+    <html
+      lang="ar"
+      dir="rtl"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${tajawal.variable} ${amiri.variable} ${cormorant.variable}`}
+    >
       <body className="font-sans">
-        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         {children}
       </body>
     </html>

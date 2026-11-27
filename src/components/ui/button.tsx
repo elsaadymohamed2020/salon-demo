@@ -3,21 +3,23 @@ import type { ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 rounded-btn font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:bg-raised disabled:text-subtle disabled:opacity-100 disabled:hover:opacity-100',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-btn font-medium transition-colors duration-300 disabled:cursor-not-allowed',
   {
     variants: {
       variant: {
-        default: 'bg-accent-em text-on-em hover:opacity-85',
-        outline: 'border border-line-strong bg-transparent text-ink hover:border-ink',
+        gold: 'btn-gold',
+        outline: 'border border-line-strong bg-transparent text-ink hover:border-accent hover:text-accent disabled:opacity-40 disabled:hover:border-line-strong disabled:hover:text-ink',
         ghost: 'text-muted hover:text-ink',
+        wa: 'bg-wa text-white hover:opacity-90',
       },
       size: {
-        sm: 'h-9 px-4 text-small',
-        md: 'h-12 px-8 text-body',
-        icon: 'h-9 w-9 text-[15px]',
+        sm: 'h-10 px-5 text-small',
+        md: 'h-12 px-7 text-body',
+        lg: 'h-14 px-9 text-[0.95rem]',
+        icon: 'h-10 w-10 text-[15px]',
       },
     },
-    defaultVariants: { variant: 'default', size: 'md' },
+    defaultVariants: { variant: 'gold', size: 'md' },
   },
 );
 

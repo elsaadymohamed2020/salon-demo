@@ -1,6 +1,7 @@
 import type { Config } from 'tailwindcss';
 
-/* Quiet-luxury tokens: ivory + warm taupe, soft-black type, champagne accent, hairline rules. */
+/* "Noir & Champagne" tokens. Every colour is an RGB triplet CSS variable (see globals.css),
+   so one set of utilities serves both the espresso (default) and ivory themes. */
 const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 const tone = (name: string) => ({ DEFAULT: v(name), em: v(`${name}-em`), soft: v(`${name}-soft`) });
 
@@ -22,31 +23,35 @@ const config: Config = {
         subtle: v('subtle'),
         line: { DEFAULT: v('line'), strong: v('line-strong') },
         accent: tone('accent'),
-        amber: { DEFAULT: v('amber'), soft: v('amber-soft') },
         red: { DEFAULT: v('red') },
         wa: v('wa'),
+        live: v('live'),
         'on-em': v('on-em'),
       },
-      /* Type scale: display > h1 > h2 > h3 > h4 > body > small > caption */
       fontSize: {
-        caption: ['0.75rem', '1rem'],
-        small: ['0.8125rem', '1.25rem'],
-        body: ['0.9375rem', '1.5rem'],
-        h4: ['1.125rem', '1.625rem'],
-        h3: ['1.375rem', '1.875rem'],
-        h2: ['1.75rem', '2.25rem'],
-        h1: ['2.25rem', '2.75rem'],
+        caption: ['0.75rem', '1.1rem'],
+        small: ['0.8125rem', '1.3rem'],
+        body: ['0.9375rem', '1.6rem'],
+        h4: ['1.125rem', '1.7rem'],
+        h3: ['1.375rem', '1.9rem'],
       },
-      /* Radius scale: 6 / 10 / 14 / 20, aliased for existing components */
-      /* Radius scale: almost square; arches only for portraits */
-      borderRadius: { sm: '2px', md: '4px', lg: '6px', xl: '8px', btn: '999px', card: '4px' },
+      borderRadius: { sm: '4px', md: '8px', lg: '12px', xl: '16px', '2xl': '20px', '3xl': '28px', btn: '999px' },
       boxShadow: {
-        card: 'none',
-        pop: '0 1px 0 rgb(var(--line))',
-        float: '0 24px 60px -30px rgb(33 28 24 / 0.35)',
+        float: '0 30px 80px -40px rgb(0 0 0 / 0.55)',
+        glow: '0 0 0 1px rgb(var(--accent) / 0.25), 0 20px 60px -20px rgb(var(--accent) / 0.35)',
       },
       transitionTimingFunction: { out: 'cubic-bezier(0.16, 1, 0.3, 1)' },
-      maxWidth: { site: '1200px' },
+      maxWidth: { site: '1280px' },
+      keyframes: {
+        'spin-slow': { to: { transform: 'rotate(360deg)' } },
+        'scroll-cue': { '0%': { transform: 'translateY(-100%)' }, '100%': { transform: 'translateY(220%)' } },
+        float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+      },
+      animation: {
+        'spin-slow': 'spin-slow 22s linear infinite',
+        'scroll-cue': 'scroll-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite',
+        float: 'float 6s ease-in-out infinite',
+      },
     },
   },
   plugins: [],

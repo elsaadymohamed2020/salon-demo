@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useInView, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
+import { useInView, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
-/* Magic UI NumberTicker: counts up when scrolled into view. */
+/* Counts up when scrolled into view. Locale-aware, so Arabic renders Arabic-Indic digits. */
 export default function NumberTicker({
   value,
   decimals = 0,
@@ -22,7 +22,7 @@ export default function NumberTicker({
   const inView = useInView(ref, { once: true, margin: '0px 0px -24px 0px' });
   const reduced = useReducedMotion();
   const mv = useMotionValue(0);
-  const spring = useSpring(mv, { damping: 42, stiffness: 110 });
+  const spring = useSpring(mv, { damping: 40, stiffness: 90 });
 
   const fmt = (n: number) =>
     n.toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
@@ -34,15 +34,17 @@ export default function NumberTicker({
       return;
     }
     mv.set(value);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView, reduced, value, mv]);
 
-  useEffect(
-    () =>
-      spring.on('change', (v) => {
-        if (ref.current) ref.current.textContent = fmt(v);
-      }),
-    [spring, locale, decimals, suffix],
-  );
+  // Re-render the current value when the locale changes (language toggle).
+  useEffect(() => {
+    if (ref.current) ref.current.textContent = fmt(inView ? spring.get() : 0);
+    return spring.on('change', (v) => {
+      if (ref.current) ref.current.textContent = fmt(v);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [spring, locale, decimals, suffix]);
 
   return (
     <span ref={ref} className={cn('tabular-nums', className)}>

@@ -2,90 +2,178 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, Clock } from 'lucide-react';
 import { CATS, SERVICES } from '@/data/services';
 import { useLang } from '@/context/LangContext';
 import { useBooking } from '@/context/BookingContext';
 import SectionHead from '@/components/SectionHead';
 import BlurFade from '@/components/magic/blur-fade';
-import { Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { EASE } from '@/lib/motion';
 
+/* Editorial "menu": a priced list with a sticky preview frame that cross-fades to whichever
+   service is hovered or focused. Clicking any row jumps straight to choosing a time. */
 export default function Services() {
   const { t, nm, fmtPrice } = useLang();
-  const { service, chooseService } = useBooking();
-  const [activeCat, setActiveCat] = useState('all');
-  const list = SERVICES.filter((s) => activeCat === 'all' || s.cat === activeCat);
+  const { chooseService } = useBooking();
+  const [cat, setCat] = useState('all');
+  const [hoverId, setHoverId] = useState<number | null>(null);
+
+  const list = SERVICES.filter((s) => cat === 'all' || s.cat === cat);
+  const preview = list.find((s) => s.id === hoverId) ?? list[0];
   const cats = [{ id: 'all', ar: t('all'), en: t('all') }, ...CATS];
+  const catName = (id: string) => nm(CATS.find((c) => c.id === id) ?? { ar: '', en: '' });
 
   return (
-    <section id="services" className="py-16 md:py-28">
+    <section id="services" className="relative py-24 md:py-36">
       <div className="wrap">
-        <SectionHead eyebrow={t('svcEyebrow')} title={t('svcTitle')} sub={t('svcSub')} className="mb-12 md:mb-16" />
-        <BlurFade delay={0.1} className="mb-10 flex flex-wrap justify-center gap-x-7 gap-y-2 md:mb-14">
-          {cats.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => setActiveCat(c.id)}
-              className={cn(
-                'border-b pb-1.5 text-[0.9rem] transition-colors',
-                activeCat === c.id ? 'border-accent text-ink' : 'border-transparent text-subtle hover:text-ink',
-              )}
-            >
-              {nm(c)}
-            </button>
-          ))}
-        </BlurFade>
-        <motion.div layout className="grid grid-cols-2 gap-x-3.5 gap-y-9 md:grid-cols-3 md:gap-x-8 md:gap-y-14">
-          <AnimatePresence mode="popLayout">
-            {list.map((s, i) => (
-              <motion.div
-                key={s.id}
-                layout
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0, transition: { delay: Math.min(i * 0.04, 0.3), duration: 0.5, ease: [0.16, 1, 0.3, 1] } }}
-                exit={{ opacity: 0, transition: { duration: 0.15 } }}
-              >
+        <div className="mb-12 flex flex-col items-center gap-10 md:mb-16 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHead
+            align="start"
+            eyebrow={t('svcEyebrow')}
+            title={t('svcTitle')}
+            em={t('svcEm')}
+            sub={t('svcSub')}
+            className="text-center lg:text-start [&_p]:mx-auto lg:[&_p]:mx-0"
+          />
+          <BlurFade delay={0.1} className="w-full max-w-full overflow-x-auto no-scrollbar lg:w-auto">
+            <div role="tablist" aria-label={t('svcEyebrow')} className="mx-auto flex w-max gap-1 rounded-full border border-line bg-surface/60 p-1">
+              {cats.map((c) => (
                 <button
+                  key={c.id}
                   type="button"
-                  onClick={() => chooseService(s.id, true)}
-                  aria-pressed={service?.id === s.id}
-                  className="group flex h-full w-full flex-col text-start"
+                  role="tab"
+                  aria-selected={cat === c.id}
+                  onClick={() => {
+                    setCat(c.id);
+                    setHoverId(null);
+                  }}
+                  className="relative whitespace-nowrap rounded-full px-4 py-2 text-small transition-colors"
                 >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-raised">
-                    <img
-                      src={s.img}
-                      alt={nm(s)}
-                      width={800}
-                      height={600}
-                      loading="lazy"
-                      className="h-full w-full object-cover [filter:saturate(0.82)_sepia(0.1)] transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
+                  {cat === c.id && (
+                    <motion.span
+                      layoutId="svc-tab"
+                      className="absolute inset-0 rounded-full bg-accent"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     />
-                    {s.badge && (
-                      <span className="absolute start-0 top-3 bg-canvas px-3 py-1 text-[0.7rem] font-medium leading-[1.4] text-accent">
-                        {nm(s.badge)}
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    className={cn(
-                      'flex flex-1 flex-col gap-2.5 border-b pb-4 pt-4 transition-colors',
-                      service?.id === s.id ? 'border-accent' : 'border-line group-hover:border-line-strong',
-                    )}
+                  )}
+                  <span className={cn('relative z-10', cat === c.id ? 'text-on-em' : 'text-muted hover:text-ink')}>
+                    {nm(c)}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </BlurFade>
+        </div>
+
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_440px] xl:gap-24">
+          <ul className="border-t border-line">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {list.map((s, i) => (
+                <motion.li
+                  key={s.id}
+                  layout
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE, delay: Math.min(i * 0.04, 0.3) } }}
+                  exit={{ opacity: 0, transition: { duration: 0.15 } }}
+                >
+                  <button
+                    type="button"
+                    data-cursor={t('bookThis')}
+                    onMouseEnter={() => setHoverId(s.id)}
+                    onFocus={() => setHoverId(s.id)}
+                    onClick={() => chooseService(s.id, true)}
+                    className="group relative flex w-full items-center gap-4 border-b border-line py-4 text-start md:gap-6 md:py-6"
                   >
-                    <h3 className="line-clamp-2 min-h-[3.4em] font-display text-[1.12rem] leading-[1.7] text-ink">{nm(s)}</h3>
-                    <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                      <b className="num whitespace-nowrap text-[0.98rem] font-medium leading-[1.5] text-ink">{fmtPrice(s.price)}</b>
-                      <span className="num inline-flex items-center gap-1 whitespace-nowrap text-[0.78rem] leading-[1.5] text-subtle">
+                    <span className="num hidden w-7 shrink-0 font-display text-small text-subtle md:block">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-raised lg:hidden">
+                      <img src={s.img} alt="" width={128} height={128} loading="lazy" className="h-full w-full object-cover" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span className="font-display text-[clamp(1.2rem,2.3vw,1.8rem)] leading-snug text-ink transition-colors duration-500 group-hover:text-accent">
+                          {nm(s)}
+                        </span>
+                        {s.badge && (
+                          <span className="rounded-full border border-accent/40 px-2.5 py-0.5 text-[0.68rem] leading-[1.5] text-accent">
+                            {nm(s.badge)}
+                          </span>
+                        )}
+                      </span>
+                      <span className="num mt-1 flex items-center gap-1.5 text-caption text-subtle">
                         <Clock size={12} strokeWidth={1.5} aria-hidden /> {s.dur} {t('min')}
+                        <span aria-hidden>·</span> {catName(s.cat)}
+                      </span>
+                    </span>
+                    <span aria-hidden className="hidden h-px w-[min(14vw,140px)] border-t border-dotted border-line-strong md:block" />
+                    <span className="num shrink-0 whitespace-nowrap text-[0.98rem] text-ink md:text-[1.08rem]">
+                      {fmtPrice(s.price)}
+                    </span>
+                    <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-all duration-500 group-hover:border-accent group-hover:bg-accent group-hover:text-on-em sm:flex">
+                      <ArrowRight size={16} className="rtl:-scale-x-100" />
+                    </span>
+                    <span
+                      aria-hidden
+                      className="absolute -bottom-px start-0 h-px w-0 bg-accent transition-all duration-700 ease-out group-hover:w-full"
+                    />
+                  </button>
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </ul>
+
+          {/* Sticky preview (desktop) */}
+          <div className="hidden lg:block">
+            <div className="sticky top-28">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-raised shadow-float">
+                <AnimatePresence initial={false}>
+                  <motion.img
+                    key={preview.id}
+                    src={preview.img}
+                    alt={nm(preview)}
+                    width={800}
+                    height={600}
+                    initial={{ opacity: 0, scale: 1.12 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.9, ease: EASE }}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                </AnimatePresence>
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={preview.id}
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.45, ease: EASE }}
+                    className="absolute inset-x-0 bottom-0 p-7 text-white"
+                  >
+                    <div className="caps text-[0.72rem] text-[#e6cd99]">{catName(preview.cat)}</div>
+                    <div className="mt-1.5 font-display text-[1.9rem] leading-tight">{nm(preview)}</div>
+                    <div className="num mt-3 flex items-center gap-3 text-small text-white/80">
+                      <span>{fmtPrice(preview.price)}</span>
+                      <span aria-hidden className="h-3 w-px bg-white/30" />
+                      <span className="flex items-center gap-1.5">
+                        <Clock size={13} strokeWidth={1.5} /> {preview.dur} {t('min')}
                       </span>
                     </div>
-                  </div>
-                </button>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+              <button
+                type="button"
+                onClick={() => chooseService(preview.id, true)}
+                className="btn-gold mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-full text-[0.95rem] font-medium"
+              >
+                {t('bookThis')} — {nm(preview)}
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
