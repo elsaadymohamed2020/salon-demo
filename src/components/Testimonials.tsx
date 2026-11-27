@@ -55,7 +55,7 @@ export default function Testimonials() {
           <BlurFade delay={0.15}>
             <div className="gold-border mt-10 rounded-3xl bg-surface/60 p-7">
               <div className="flex items-end gap-4">
-                <span className="font-display text-[3.8rem] leading-none text-gold">{(4.9).toLocaleString(locale)}</span>
+                <span className="font-display text-[3.8rem] leading-none text-em">{(4.9).toLocaleString(locale)}</span>
                 <div className="pb-2">
                   <div className="flex gap-0.5" aria-label="4.9 / 5">
                     {Array.from({ length: 5 }).map((_, i) => (
@@ -72,7 +72,7 @@ export default function Testimonials() {
                     <Star size={11} className="shrink-0 fill-current text-subtle" />
                     <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-raised">
                       <motion.span
-                        className="absolute inset-y-0 start-0 rounded-full bg-accent"
+                        className="absolute inset-y-0 start-0 rounded-full bg-sel"
                         initial={{ width: 0 }}
                         whileInView={{ width: `${row.pct}%` }}
                         viewport={{ once: true }}
@@ -180,7 +180,7 @@ export default function Testimonials() {
                   onClick={() => go(step)}
                   aria-label={label}
                   className={cn(
-                    'flex h-11 w-11 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-accent hover:bg-accent hover:text-on-em',
+                    'flex h-11 w-11 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-sel hover:bg-sel hover:text-on-sel',
                   )}
                 >
                   <Icon size={18} className="rtl:-scale-x-100" />

@@ -42,7 +42,7 @@ export default function About() {
 
           <BlurFade delay={0.2} className="absolute start-[-0.5rem] top-[18%] sm:start-[-2rem]">
             <div className="flex h-32 w-32 flex-col items-center justify-center rounded-full border border-accent/50 bg-canvas/85 text-center shadow-float backdrop-blur-md">
-              <span className="font-display text-[2.4rem] leading-none text-gold">
+              <span className="font-display text-[2.4rem] leading-none text-em">
                 <NumberTicker value={8} suffix="+" locale={locale} />
               </span>
               <span className="mt-1.5 max-w-[10ch] text-[0.7rem] leading-tight text-muted">{t('yearsCraft')}</span>
@@ -56,7 +56,7 @@ export default function About() {
             {t('aboutPoints').map((p, i) => (
               <li key={p} className="group">
                 <BlurFade delay={0.1 + i * 0.08} className="border-t border-line pt-5">
-                  <span className="num font-display text-[1.6rem] leading-none text-gold">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="num font-display text-[1.6rem] leading-none text-em">{String(i + 1).padStart(2, '0')}</span>
                   <p className="mt-3 text-body text-ink">{p}</p>
                   <span aria-hidden className="mt-5 block h-px w-0 bg-accent transition-all duration-700 group-hover:w-full" />
                 </BlurFade>

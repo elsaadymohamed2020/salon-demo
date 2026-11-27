@@ -190,7 +190,7 @@ export default function Booking() {
                                     animate={{ scale: 1 }}
                                     exit={{ scale: 0 }}
                                     transition={{ type: 'spring', stiffness: 500, damping: 24 }}
-                                    className="absolute -top-1.5 end-[-0.375rem] flex h-6 w-6 items-center justify-center rounded-full bg-accent text-on-em"
+                                    className="absolute -top-1.5 end-[-0.375rem] flex h-6 w-6 items-center justify-center rounded-full bg-sel text-on-sel"
                                   >
                                     <Check size={13} strokeWidth={3} />
                                   </motion.span>
@@ -220,13 +220,13 @@ export default function Booking() {
                               onClick={() => b.pickDate(i)}
                               className={cn(
                                 'relative flex w-[74px] shrink-0 flex-col items-center rounded-2xl border py-3 transition-colors duration-300',
-                                sel ? 'border-accent text-on-em' : 'border-line text-ink hover:border-line-strong',
+                                sel ? 'border-sel text-on-sel' : 'border-line text-ink hover:border-line-strong',
                               )}
                             >
                               {sel && (
                                 <motion.span
                                   layoutId="date-pill"
-                                  className="absolute inset-0 rounded-2xl bg-accent"
+                                  className="absolute inset-0 rounded-2xl bg-sel"
                                   transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                                 />
                               )}
@@ -263,14 +263,14 @@ export default function Booking() {
                                               s.booked
                                                 ? 'cursor-not-allowed border-dashed border-line text-subtle/60 line-through'
                                                 : sel
-                                                  ? 'border-accent text-on-em'
+                                                  ? 'border-sel text-on-sel'
                                                   : 'border-line text-ink hover:border-accent hover:text-accent',
                                             )}
                                           >
                                             {sel && (
                                               <motion.span
                                                 layoutId="slot-pill"
-                                                className="absolute inset-0 rounded-xl bg-accent"
+                                                className="absolute inset-0 rounded-xl bg-sel"
                                                 transition={{ type: 'spring', stiffness: 460, damping: 34 }}
                                               />
                                             )}
@@ -392,7 +392,7 @@ export default function Booking() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.35, ease: EASE }}
-                    className="num font-display text-[2rem] leading-none text-gold"
+                    className="num font-display text-[2rem] leading-none text-em"
                   >
                     {b.service ? fmtPrice(b.service.price) : '—'}
                   </motion.span>
@@ -429,7 +429,7 @@ function Stepper({ steps, current, onGo }: { steps: string[]; current: number; o
               <span
                 className={cn(
                   'num relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-small transition-colors duration-500',
-                  active && 'border-accent bg-accent text-on-em',
+                  active && 'border-sel bg-sel text-on-sel',
                   done && 'border-accent text-accent',
                   !active && !done && 'border-line-strong text-subtle',
                 )}
@@ -563,7 +563,7 @@ function Done({
           {sparks.map((p, i) => (
             <motion.span
               key={i}
-              className="absolute rounded-full bg-accent"
+              className="absolute rounded-full bg-sel"
               style={{ width: p.s, height: p.s, marginLeft: -p.s / 2, marginTop: -p.s / 2 }}
               initial={{ x: 0, y: 0, opacity: 0, scale: 0 }}
               animate={{ x: p.x, y: p.y, opacity: [0, 1, 0], scale: 1 }}

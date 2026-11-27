@@ -117,7 +117,7 @@ export default function Nav() {
       >
         <div className="wrap flex h-[72px] items-center justify-between gap-6">
           <a href="#top" className="group flex items-center gap-3" aria-label={nm(CONFIG.salonName)}>
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/50 font-display text-[1.35rem] leading-none text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-on-em">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/50 font-display text-[1.35rem] leading-none text-accent transition-colors duration-500 group-hover:bg-sel group-hover:text-on-sel">
               {CONFIG.brandMark}
             </span>
             <span className="font-display text-[1.35rem] leading-none text-ink">{nm(CONFIG.brandShort)}</span>
@@ -149,7 +149,7 @@ export default function Nav() {
             {themeBtn}
             <span className="hidden sm:block">{langBtn}</span>
             <Magnetic className="ms-1.5 hidden sm:inline-block">
-              <a href="#booking" className="btn-gold inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-small font-medium">
+              <a href="#booking" className="btn-primary inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-small font-medium">
                 {t('navBooking')}
               </a>
             </Magnetic>

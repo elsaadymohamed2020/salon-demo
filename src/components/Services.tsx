@@ -53,11 +53,11 @@ export default function Services() {
                   {cat === c.id && (
                     <motion.span
                       layoutId="svc-tab"
-                      className="absolute inset-0 rounded-full bg-accent"
+                      className="absolute inset-0 rounded-full bg-sel"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     />
                   )}
-                  <span className={cn('relative z-10', cat === c.id ? 'text-on-em' : 'text-muted hover:text-ink')}>
+                  <span className={cn('relative z-10', cat === c.id ? 'text-on-sel' : 'text-muted hover:text-ink')}>
                     {nm(c)}
                   </span>
                 </button>
@@ -111,7 +111,7 @@ export default function Services() {
                     <span className="num shrink-0 whitespace-nowrap text-[0.98rem] text-ink md:text-[1.08rem]">
                       {fmtPrice(s.price)}
                     </span>
-                    <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-all duration-500 group-hover:border-accent group-hover:bg-accent group-hover:text-on-em sm:flex">
+                    <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink transition-all duration-500 group-hover:border-sel group-hover:bg-sel group-hover:text-on-sel sm:flex">
                       <ArrowRight size={16} className="rtl:-scale-x-100" />
                     </span>
                     <span
@@ -167,7 +167,7 @@ export default function Services() {
               <button
                 type="button"
                 onClick={() => chooseService(preview.id, true)}
-                className="btn-gold mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-full text-[0.95rem] font-medium"
+                className="btn-primary mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-full text-[0.95rem] font-medium"
               >
                 {t('bookThis')} — {nm(preview)}
               </button>

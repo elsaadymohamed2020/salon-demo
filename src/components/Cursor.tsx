@@ -72,7 +72,7 @@ export default function Cursor() {
           transition={{ type: 'spring', stiffness: 300, damping: 26 }}
           className={
             label
-              ? 'flex items-center justify-center rounded-full bg-accent text-[0.7rem] font-medium text-on-em'
+              ? 'flex items-center justify-center rounded-full bg-accent text-[0.7rem] font-medium text-on-sel'
               : 'rounded-full border border-accent/70 bg-accent/[0.06]'
           }
         >

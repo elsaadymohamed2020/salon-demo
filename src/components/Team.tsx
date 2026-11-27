@@ -49,7 +49,7 @@ export default function Team() {
                         type="button"
                         onClick={() => chooseService(SIGNATURE[i], true)}
                         aria-label={`${t('teamBook')} — ${m.name}`}
-                        className="btn-gold absolute bottom-3 end-3 flex h-10 items-center gap-0 rounded-full px-3 text-small font-medium transition-[gap] duration-500 group-hover:gap-2 md:bottom-4 md:end-4 md:h-11 md:px-3.5"
+                        className="btn-primary absolute bottom-3 end-3 flex h-10 items-center gap-0 rounded-full px-3 text-small font-medium transition-[gap] duration-500 group-hover:gap-2 md:bottom-4 md:end-4 md:h-11 md:px-3.5"
                       >
                         <CalendarPlus size={16} />
                         <span className="max-w-0 overflow-hidden whitespace-nowrap transition-[max-width] duration-500 group-hover:max-w-[140px]">

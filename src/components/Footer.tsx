@@ -32,7 +32,7 @@ export default function Footer() {
               <span className="font-display text-[1.6rem] text-ink">{nm(CONFIG.brandShort)}</span>
             </div>
             <p className="mt-5 max-w-[34ch] text-small leading-[1.9] text-muted">{t('footTag')}</p>
-            <a href="#booking" className="btn-gold mt-7 inline-flex h-11 items-center rounded-full px-6 text-small font-medium">
+            <a href="#booking" className="btn-primary mt-7 inline-flex h-11 items-center rounded-full px-6 text-small font-medium">
               {t('ctaBook')}
             </a>
           </div>
@@ -75,7 +75,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div aria-hidden className="mt-20 select-none text-center font-display text-[clamp(3.6rem,15vw,12rem)] leading-[1.1] text-gold opacity-90">
+        <div aria-hidden className="mt-20 select-none text-center font-display text-[clamp(3.6rem,15vw,12rem)] leading-[1.1] text-em opacity-90">
           {nm(CONFIG.brandShort)}
         </div>
 

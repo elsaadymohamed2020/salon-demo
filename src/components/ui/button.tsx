@@ -7,7 +7,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        gold: 'btn-gold',
+        gold: 'btn-primary',
         outline: 'border border-line-strong bg-transparent text-ink hover:border-accent hover:text-accent disabled:opacity-40 disabled:hover:border-line-strong disabled:hover:text-ink',
         ghost: 'text-muted hover:text-ink',
         wa: 'bg-wa text-white hover:opacity-90',

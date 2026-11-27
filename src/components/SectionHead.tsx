@@ -38,7 +38,7 @@ export default function SectionHead({
         {em && (
           <>
             {' '}
-            <SplitWords text={em} delay={title.split(' ').length * 0.07} wordClassName="text-gold em-italic" />
+            <SplitWords text={em} delay={title.split(' ').length * 0.07} wordClassName="text-em em-italic" />
           </>
         )}
       </h2>

@@ -64,7 +64,7 @@ export default function Preloader() {
                 />
               </svg>
               <motion.span
-                className="font-display text-5xl leading-none text-gold"
+                className="font-display text-5xl leading-none text-em"
                 initial={{ opacity: 0, scale: 0.85 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1, ease: EASE, delay: 0.25 }}

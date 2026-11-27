@@ -55,7 +55,7 @@ export default function FloatingWhatsApp() {
             transition={{ duration: 0.55, ease: EASE }}
           >
             <div className="glass flex items-center gap-2 rounded-full p-1.5 shadow-float">
-              <a href="#booking" className="btn-gold flex h-12 flex-1 items-center justify-center gap-2 rounded-full text-[0.92rem] font-medium">
+              <a href="#booking" className="btn-primary flex h-12 flex-1 items-center justify-center gap-2 rounded-full text-[0.92rem] font-medium">
                 <CalendarDays size={17} /> {t('navBooking')}
               </a>
               <a

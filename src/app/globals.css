@@ -92,7 +92,7 @@
   :root[lang='en'] .em-italic { font-style: italic; }
 
   /* Champagne gradient text with a slow sheen. */
-  .text-gold {
+  .text-em {
     background-image: linear-gradient(
       100deg,
       rgb(var(--gold-a)) 0%,
@@ -109,7 +109,7 @@
   }
 
   /* Primary CTA: brushed-gold pill with a light sweep on hover. */
-  .btn-gold {
+  .btn-primary {
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -118,7 +118,7 @@
     box-shadow: 0 14px 34px -16px rgb(207 174 112 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.4);
     transition: box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
   }
-  .btn-gold::after {
+  .btn-primary::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -127,10 +127,10 @@
     transform: translateX(-130%);
     transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .btn-gold:hover::after { transform: translateX(130%); }
-  .btn-gold:hover { box-shadow: 0 18px 44px -16px rgb(207 174 112 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.5); }
-  .btn-gold:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
-  .btn-gold:disabled::after { display: none; }
+  .btn-primary:hover::after { transform: translateX(130%); }
+  .btn-primary:hover { box-shadow: 0 18px 44px -16px rgb(207 174 112 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.5); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+  .btn-primary:disabled::after { display: none; }
 
   .btn-line {
     @apply inline-flex items-center justify-center gap-2 rounded-btn border border-line-strong text-ink transition-colors duration-300 hover:border-accent hover:text-accent;
@@ -244,7 +244,7 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .preloader { display: none; }
-  .marquee-track, .text-gold, .animate-spin-slow, .animate-float, .animate-scroll-cue { animation: none !important; }
+  .marquee-track, .text-em, .animate-spin-slow, .animate-float, .animate-scroll-cue { animation: none !important; }
   .rev-fill { animation: none; width: 100%; }
-  .btn-gold::after { display: none; }
+  .btn-primary::after { display: none; }
 }

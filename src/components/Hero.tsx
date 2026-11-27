@@ -78,7 +78,7 @@ export default function Hero() {
               <SplitWords text={t('heroTitle1')} trigger={ready} delay={0.15} />
             </span>
             <span className="block">
-              <SplitWords text={t('heroTitleEm')} trigger={ready} delay={0.35} wordClassName="text-gold em-italic" />
+              <SplitWords text={t('heroTitleEm')} trigger={ready} delay={0.35} wordClassName="text-em em-italic" />
             </span>
             <span className="block text-ink/80">
               <SplitWords text={t('heroTitle2')} trigger={ready} delay={0.55} />
@@ -99,7 +99,7 @@ export default function Hero() {
             <Magnetic>
               <a
                 href="#booking"
-                className="btn-gold group inline-flex h-14 items-center gap-3 rounded-full px-8 text-[0.95rem] font-medium"
+                className="btn-primary group inline-flex h-14 items-center gap-3 rounded-full px-8 text-[0.95rem] font-medium"
               >
                 {t('ctaBook')}
                 <ArrowRight
@@ -185,7 +185,7 @@ export default function Hero() {
                   <textPath href="#seal-path">{t('heroBadge')}</textPath>
                 </text>
               </svg>
-              <span className="absolute inset-0 flex items-center justify-center font-display text-3xl text-gold">
+              <span className="absolute inset-0 flex items-center justify-center font-display text-3xl text-em">
                 {CONFIG.brandMark}
               </span>
             </div>

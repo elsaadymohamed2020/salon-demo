@@ -142,7 +142,7 @@ function MapCard({ city, pinText, waUrl, locTitle }: { city: string; pinText: st
           transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
         />
         <div className="animate-float">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full rounded-br-none bg-accent text-on-em shadow-glow [transform:rotate(45deg)]">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full rounded-br-none bg-sel text-on-sel shadow-glow [transform:rotate(45deg)]">
             <MapPin size={22} className="[transform:rotate(-45deg)]" />
           </div>
         </div>
@@ -157,7 +157,7 @@ function MapCard({ city, pinText, waUrl, locTitle }: { city: string; pinText: st
           href={waUrl}
           target="_blank"
           rel="noopener"
-          className="btn-gold inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-small font-medium"
+          className="btn-primary inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-small font-medium"
         >
           <MapPin size={15} /> <span className="hidden sm:inline">{pinText}</span>
         </a>
